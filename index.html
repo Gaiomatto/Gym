@@ -80,7 +80,7 @@ nav.tabs button.on{color:var(--redink)}
 .bar>i{display:block;height:100%;background:var(--red);border-radius:99px}
 .bar.blue>i{background:var(--blue)}
 /* session */
-.sess-head{position:sticky;top:0;z-index:15;background:var(--bg);padding:10px 0 8px;margin-top:-6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sess-head{position:sticky;top:0;padding-top:max(10px,env(safe-area-inset-top)) !important;z-index:15;background:var(--bg);padding:10px 0 8px;margin-top:-6px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px}
 .ex.done{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
 .tag{font-family:var(--disp);font-weight:700;font-size:15px;color:#fff;background:var(--blue);border-radius:6px;padding:0 6px;margin-right:6px}
@@ -665,7 +665,7 @@ function exCard(e, ei, a){
     const prev = lastDone.filter(x => x.t === s.t)[cnt[s.t] - 1];
     const dn = s.done ? ' class="dn"' : '';
     rows += `<button class="lbl ${s.t}" data-act="setType" data-ei="${ei}" data-si="${si}" aria-label="Tipo serie: ${lbl === 'R' ? 'riscaldamento' : lbl === 'D' ? 'drop set' : lbl === 'C' ? 'a cedimento' : 'normale'}">${lbl}</button>`
-      + `<input${dn} data-f="w" data-ei="${ei}" data-si="${si}" inputmode="decimal" enterkeyhint="next" aria-label="Carico" value="${s.w != null ? esc(toD(s.w)) : ''}" placeholder="${esc(wLabel)}">`
+      + `<input${dn} data-f="w" data-ei="${ei}" data-si="${si}" inputmode="decimal" enterkeyhint="next" aria-label="Carico" value="${s.w != null ? esc(String(toD(s.w)).replace('.', ',')) : ''}" placeholder="${esc(wLabel)}">`
       + `<input${dn} data-f="r" data-ei="${ei}" data-si="${si}" inputmode="numeric" enterkeyhint="done" aria-label="${ex.k === 't' ? 'Secondi' : 'Ripetizioni'}" value="${s.r != null ? esc(s.r) : ''}" placeholder="${prev ? esc(prev.r) : ex.k === 't' ? 's' : esc(e.r1 + '–' + e.r2)}">`
       + `<select${dn} data-f="rir" data-ei="${ei}" data-si="${si}" aria-label="Ripetizioni in riserva">${['', 0, 1, 2, 3, 4].map(v => `<option value="${v}"${s.rir === v || (v === '' && s.rir == null) ? ' selected' : ''}>${v === '' ? '–' : v === 4 ? '4+' : v}</option>`).join('')}</select>`
       + `<button class="ck${s.done ? ' on' : ''}" data-act="check" data-ei="${ei}" data-si="${si}" aria-label="Serie completata">${s.done ? '✓' : '○'}</button>`;
