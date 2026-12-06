@@ -156,65 +156,69 @@ const EQUIP = ['Bilanciere','Manubri','Cavi','Macchina','Corpo libero','Altro'];
 // c: multiarticolare; inc: incremento consigliato in kg; s: muscoli secondari
 const DEFAULT_EXERCISES = [
   // Petto
-  {id:'panca_piana', n:'Panca piana con bilanciere', m:'Petto', s:['Tricipiti','Spalle'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
-  {id:'panca_inclinata_man', n:'Panca inclinata con manubri', m:'Petto', s:['Spalle','Tricipiti'], eq:'Manubri', k:'w', c:1, inc:2},
-  {id:'panca_inclinata_bil', n:'Panca inclinata con bilanciere', m:'Petto', s:['Spalle','Tricipiti'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
-  {id:'panca_man', n:'Panca piana con manubri', m:'Petto', s:['Tricipiti','Spalle'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'panca_piana', n:'Panca piana', m:'Petto', s:['Tricipiti','Spalle'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
+  {id:'panca_inclinata_man', n:'Panca inclinata manubri', m:'Petto', s:['Spalle','Tricipiti'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'panca_inclinata_bil', n:'Panca inclinata bilanciere', m:'Petto', s:['Spalle','Tricipiti'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
+  {id:'panca_man', n:'Panca piana manubri', m:'Petto', s:['Tricipiti','Spalle'], eq:'Manubri', k:'w', c:1, inc:2},
   {id:'chest_press', n:'Chest press', m:'Petto', s:['Tricipiti','Spalle'], eq:'Macchina', k:'w', c:1, inc:5},
+  {id:'croci_man', n:'Croci con manubri', m:'Petto', s:[], eq:'Manubri', k:'w', c:0, inc:1},
   {id:'croci_cavi', n:'Croci ai cavi', m:'Petto', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
-  {id:'pec_deck', n:'Pectoral machine (pec deck)', m:'Petto', s:[], eq:'Macchina', k:'w', c:0, inc:5},
-  {id:'dip', n:'Dip alle parallele', m:'Petto', s:['Tricipiti','Spalle'], eq:'Corpo libero', k:'bw', c:1, inc:2.5},
-  {id:'piegamenti', n:'Piegamenti (push-up)', m:'Petto', s:['Tricipiti','Spalle'], eq:'Corpo libero', k:'bw', c:1, inc:2.5},
+  {id:'pec_deck', n:'Pectoral machine', m:'Petto', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'dip', n:'Dip', m:'Petto', s:['Tricipiti','Spalle'], eq:'Corpo libero', k:'bw', c:1, inc:2.5},
+  {id:'piegamenti', n:'Push-up', m:'Petto', s:['Tricipiti','Spalle'], eq:'Corpo libero', k:'bw', c:1, inc:2.5},
   // Dorso
-  {id:'rematore_panca', n:'Rematore con manubri su panca inclinata', m:'Dorso', s:['Bicipiti','Spalle'], eq:'Manubri', k:'w', c:1, inc:2},
-  {id:'rematore_bil', n:'Rematore con bilanciere', m:'Dorso', s:['Bicipiti','Femorali'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
-  {id:'rematore_man', n:'Rematore con manubrio a un braccio', m:'Dorso', s:['Bicipiti'], eq:'Manubri', k:'w', c:1, inc:2},
-  {id:'lat_prona', n:'Lat machine presa prona', m:'Dorso', s:['Bicipiti'], eq:'Cavi', k:'w', c:1, inc:5},
-  {id:'lat_supina', n:'Lat machine presa supina stretta', m:'Dorso', s:['Bicipiti'], eq:'Cavi', k:'w', c:1, inc:5},
-  {id:'trazioni', n:'Trazioni alla sbarra', m:'Dorso', s:['Bicipiti'], eq:'Corpo libero', k:'bw', c:1, inc:2.5},
-  {id:'pulley', n:'Pulley basso (rematore ai cavi)', m:'Dorso', s:['Bicipiti','Spalle'], eq:'Cavi', k:'w', c:1, inc:5},
-  {id:'pulldown_dritte', n:'Pullover ai cavi a braccia tese', m:'Dorso', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'rematore_panca', n:'Chest supported row', m:'Dorso', s:['Bicipiti','Spalle'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'row_machine', n:'Row machine', m:'Dorso', s:['Bicipiti','Spalle'], eq:'Macchina', k:'w', c:1, inc:5},
+  {id:'rematore_bil', n:'Rematore bilanciere', m:'Dorso', s:['Bicipiti','Femorali'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
+  {id:'rematore_man', n:'Rematore manubrio', m:'Dorso', s:['Bicipiti'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'lat_prona', n:'Lat machine', m:'Dorso', s:['Bicipiti'], eq:'Cavi', k:'w', c:1, inc:5},
+  {id:'lat_supina', n:'Lat machine presa inversa', m:'Dorso', s:['Bicipiti'], eq:'Cavi', k:'w', c:1, inc:5},
+  {id:'trazioni', n:'Trazioni', m:'Dorso', s:['Bicipiti'], eq:'Corpo libero', k:'bw', c:1, inc:2.5},
+  {id:'pulley', n:'Pulley', m:'Dorso', s:['Bicipiti','Spalle'], eq:'Cavi', k:'w', c:1, inc:5},
+  {id:'pulldown_dritte', n:'Pullover ai cavi', m:'Dorso', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
   {id:'stacco', n:'Stacco da terra', m:'Dorso', s:['Glutei','Femorali','Quadricipiti','Avambracci'], eq:'Bilanciere', k:'w', c:1, inc:5},
   // Spalle
-  {id:'military_man', n:'Lento avanti con manubri da seduto', m:'Spalle', s:['Tricipiti'], eq:'Manubri', k:'w', c:1, inc:2},
-  {id:'military_bil', n:'Lento avanti con bilanciere (military press)', m:'Spalle', s:['Tricipiti'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
-  {id:'shoulder_press', n:'Shoulder press', m:'Spalle', s:['Tricipiti'], eq:'Macchina', k:'w', c:1, inc:5},
-  {id:'alzate_laterali', n:'Alzate laterali con manubri', m:'Spalle', s:[], eq:'Manubri', k:'w', c:0, inc:1},
-  {id:'alzate_cavo', n:'Alzate laterali al cavo', m:'Spalle', s:[], eq:'Cavi', k:'w', c:0, inc:1.25},
-  {id:'face_pull', n:'Face pull al cavo', m:'Spalle', s:['Dorso'], eq:'Cavi', k:'w', c:0, inc:2.5},
-  {id:'reverse_pec', n:'Reverse pec deck (deltoidi posteriori)', m:'Spalle', s:['Dorso'], eq:'Macchina', k:'w', c:0, inc:2.5},
+  {id:'military_man', n:'Shoulder press manubri', m:'Spalle', s:['Tricipiti'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'military_bil', n:'Military press', m:'Spalle', s:['Tricipiti'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
+  {id:'shoulder_press', n:'Shoulder press machine', m:'Spalle', s:['Tricipiti'], eq:'Macchina', k:'w', c:1, inc:5},
+  {id:'alzate_laterali', n:'Alzate laterali', m:'Spalle', s:[], eq:'Manubri', k:'w', c:0, inc:1},
+  {id:'alzate_cavo', n:'Alzate laterali ai cavi', m:'Spalle', s:[], eq:'Cavi', k:'w', c:0, inc:1.25},
+  {id:'face_pull', n:'Face pull', m:'Spalle', s:['Dorso'], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'reverse_pec', n:'Reverse pec deck', m:'Spalle', s:['Dorso'], eq:'Macchina', k:'w', c:0, inc:2.5},
   // Braccia
-  {id:'curl_man', n:'Curl con manubri', m:'Bicipiti', s:['Avambracci'], eq:'Manubri', k:'w', c:0, inc:1},
-  {id:'curl_inclinato', n:'Curl su panca inclinata', m:'Bicipiti', s:[], eq:'Manubri', k:'w', c:0, inc:1},
-  {id:'curl_bil', n:'Curl con bilanciere', m:'Bicipiti', s:['Avambracci'], eq:'Bilanciere', k:'w', c:0, inc:2},
-  {id:'curl_martello', n:'Curl a martello', m:'Bicipiti', s:['Avambracci'], eq:'Manubri', k:'w', c:0, inc:1},
-  {id:'curl_cavo', n:'Curl al cavo', m:'Bicipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
-  {id:'pushdown', n:'Pushdown ai cavi', m:'Tricipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
-  {id:'overhead_cavo', n:'Estensioni sopra la testa al cavo', m:'Tricipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
-  {id:'french_press', n:'French press con bilanciere EZ', m:'Tricipiti', s:[], eq:'Bilanciere', k:'w', c:0, inc:2},
+  {id:'curl_man', n:'Curl manubri', m:'Bicipiti', s:['Avambracci'], eq:'Manubri', k:'w', c:0, inc:1},
+  {id:'curl_inclinato', n:'Incline curl', m:'Bicipiti', s:[], eq:'Manubri', k:'w', c:0, inc:1},
+  {id:'curl_bil', n:'Curl bilanciere EZ', m:'Bicipiti', s:['Avambracci'], eq:'Bilanciere', k:'w', c:0, inc:2, bar:10},
+  {id:'curl_bil_dritto', n:'Curl bilanciere dritto', m:'Bicipiti', s:['Avambracci'], eq:'Bilanciere', k:'w', c:0, inc:2, bar:20},
+  {id:'curl_martello', n:'Hammer curl', m:'Bicipiti', s:['Avambracci'], eq:'Manubri', k:'w', c:0, inc:1},
+  {id:'curl_cavo', n:'Curl ai cavi', m:'Bicipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'pushdown', n:'Pushdown barra', m:'Tricipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'pushdown_corda', n:'Pushdown corda', m:'Tricipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'overhead_cavo', n:'Overhead extension ai cavi', m:'Tricipiti', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'french_press', n:'French press EZ', m:'Tricipiti', s:[], eq:'Bilanciere', k:'w', c:0, inc:2, bar:10},
   {id:'panca_stretta', n:'Panca presa stretta', m:'Tricipiti', s:['Petto','Spalle'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
   // Gambe
-  {id:'squat', n:'Squat con bilanciere', m:'Quadricipiti', s:['Glutei','Femorali'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
+  {id:'squat', n:'Squat', m:'Quadricipiti', s:['Glutei','Femorali'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
   {id:'hack_squat', n:'Hack squat', m:'Quadricipiti', s:['Glutei'], eq:'Macchina', k:'w', c:1, inc:5},
-  {id:'leg_press', n:'Leg press 45°', m:'Quadricipiti', s:['Glutei'], eq:'Macchina', k:'w', c:1, inc:10},
+  {id:'leg_press', n:'Leg press', m:'Quadricipiti', s:['Glutei'], eq:'Macchina', k:'w', c:1, inc:10},
   {id:'goblet', n:'Goblet squat', m:'Quadricipiti', s:['Glutei'], eq:'Manubri', k:'w', c:1, inc:2},
-  {id:'bulgari', n:'Affondi bulgari (per gamba)', m:'Quadricipiti', s:['Glutei'], eq:'Manubri', k:'w', c:1, inc:2},
-  {id:'affondi', n:'Affondi camminati', m:'Quadricipiti', s:['Glutei'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'bulgari', n:'Bulgarian split squat', m:'Quadricipiti', s:['Glutei'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'affondi', n:'Affondi', m:'Quadricipiti', s:['Glutei'], eq:'Manubri', k:'w', c:1, inc:2},
   {id:'leg_ext', n:'Leg extension', m:'Quadricipiti', s:[], eq:'Macchina', k:'w', c:0, inc:5},
   {id:'stacco_rumeno', n:'Stacco rumeno', m:'Femorali', s:['Glutei','Dorso'], eq:'Bilanciere', k:'w', c:1, inc:2.5},
-  {id:'leg_curl_seduto', n:'Leg curl da seduto', m:'Femorali', s:[], eq:'Macchina', k:'w', c:0, inc:5},
-  {id:'leg_curl_sdraiato', n:'Leg curl da sdraiato', m:'Femorali', s:[], eq:'Macchina', k:'w', c:0, inc:5},
-  {id:'hip_thrust', n:'Hip thrust con bilanciere', m:'Glutei', s:['Femorali'], eq:'Bilanciere', k:'w', c:1, inc:5},
+  {id:'leg_curl_seduto', n:'Leg curl seduto', m:'Femorali', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'leg_curl_sdraiato', n:'Leg curl sdraiato', m:'Femorali', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'hip_thrust', n:'Hip thrust', m:'Glutei', s:['Femorali'], eq:'Bilanciere', k:'w', c:1, inc:5},
   {id:'abductor', n:'Abductor machine', m:'Glutei', s:[], eq:'Macchina', k:'w', c:0, inc:5},
-  {id:'calf_piedi', n:'Calf raise in piedi', m:'Polpacci', s:[], eq:'Macchina', k:'w', c:0, inc:5},
-  {id:'calf_seduto', n:'Calf raise da seduto', m:'Polpacci', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'calf_piedi', n:'Calf in piedi', m:'Polpacci', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'calf_seduto', n:'Calf seduto', m:'Polpacci', s:[], eq:'Macchina', k:'w', c:0, inc:5},
   {id:'calf_leg_press', n:'Calf alla leg press', m:'Polpacci', s:[], eq:'Macchina', k:'w', c:0, inc:10},
   // Addome
-  {id:'crunch_cavo', n:'Crunch al cavo in ginocchio', m:'Addome', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
-  {id:'leg_raise', n:'Sollevamento ginocchia alla sbarra', m:'Addome', s:[], eq:'Corpo libero', k:'bw', c:0, inc:0},
-  {id:'ab_wheel', n:'Ab wheel (ruota addominale)', m:'Addome', s:[], eq:'Altro', k:'bw', c:0, inc:0},
+  {id:'crunch_cavo', n:'Crunch ai cavi', m:'Addome', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'leg_raise', n:'Hanging leg raise', m:'Addome', s:[], eq:'Corpo libero', k:'bw', c:0, inc:0},
+  {id:'ab_wheel', n:'Ab wheel', m:'Addome', s:[], eq:'Altro', k:'bw', c:0, inc:0},
   {id:'plank', n:'Plank', m:'Addome', s:[], eq:'Corpo libero', k:'t', c:0, inc:0},
-  {id:'pallof', n:'Pallof press al cavo', m:'Addome', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
+  {id:'pallof', n:'Pallof press', m:'Addome', s:[], eq:'Cavi', k:'w', c:0, inc:2.5},
   // Avambracci
   {id:'farmer', n:'Farmer walk', m:'Avambracci', s:['Dorso'], eq:'Manubri', k:'t', c:0, inc:2},
   {id:'wrist_curl', n:'Wrist curl', m:'Avambracci', s:[], eq:'Manubri', k:'w', c:0, inc:1},
@@ -255,9 +259,9 @@ const DEFAULT_PROGRAM = {
     {name:'Lower B', focus:'Glutei + unilaterale', items:[
       {ex:'hip_thrust', sets:4, r1:8, r2:12, rest:150},
       {ex:'bulgari', sets:3, r1:8, r2:12, rest:120},
-      {ex:'leg_curl_sdraiato', sets:3, r1:10, r2:12, rest:90},
+      {ex:'leg_curl_seduto', sets:3, r1:10, r2:12, rest:90},
       {ex:'leg_ext', sets:3, r1:12, r2:15, rest:90},
-      {ex:'calf_seduto', sets:3, r1:12, r2:20, rest:60},
+      {ex:'calf_leg_press', sets:3, r1:12, r2:20, rest:60},
       {ex:'leg_raise', sets:3, r1:10, r2:15, rest:60},
     ]},
   ]
@@ -280,7 +284,7 @@ const GUIDE_HTML = `
 <p><b>Range di ripetizioni.</b> 6–10 sui multiarticolari (forza e massa), 10–20 sugli isolamenti (più sicuri e meno faticosi con carichi bassi). Lavorare in un range è più efficace di un numero fisso.</p>
 <p><b>Doppia progressione.</b> Esempio 3×8–10: quando chiudi tutte e 3 le serie a 10, la volta dopo aumenti il carico e riparti da 8. L’app te lo segnala in automatico con il suggerimento accanto a ogni esercizio.</p>
 <p><b>Recuperi.</b> 2–3 minuti sui multiarticolari pesanti, 60–90 secondi sugli isolamenti. Recuperi troppo brevi sui fondamentali riducono il volume utile.</p>
-<p><b>Selezione degli esercizi.</b> Un multiarticolare per i muscoli principali (petto, dorso, quadricipiti, femorali, glutei) più isolamenti mirati dove i multiarticolari non bastano: deltoidi laterali e posteriori, bicipiti, tricipiti (capo lungo, con le estensioni sopra la testa), polpacci, addome. Gli esercizi da allungamento (curl inclinato, stacco rumeno, overhead) sfruttano il vantaggio della tensione in posizione allungata.</p>
+<p><b>Selezione degli esercizi.</b> Un multiarticolare per i muscoli principali (petto, dorso, quadricipiti, femorali, glutei) più isolamenti mirati dove i multiarticolari non bastano: deltoidi laterali e posteriori, bicipiti, tricipiti (capo lungo, con le estensioni sopra la testa), polpacci, addome. Gli esercizi in allungamento (incline curl, stacco rumeno, overhead extension, leg curl seduto) sfruttano il vantaggio della tensione in posizione allungata.</p>
 <p><b>Rotazione.</b> Se ti alleni 3 volte, segui comunque l’ordine Upper A → Lower A → Upper B → Lower B: non salti nulla, semplicemente il ciclo dura più di una settimana. Con 4 volte, ideale Lun–Mar–Gio–Ven.</p>
 <p><b>Scarico.</b> Ogni 6–8 settimane, o se i carichi calano per 2 sedute di fila, fai una settimana con metà delle serie e carichi invariati.</p>
 <h3>Perdere grasso e mettere massa insieme</h3>
@@ -295,6 +299,10 @@ const GUIDE_HTML = `
 <p>Misura i progressi con peso medio settimanale, girovita e carichi: il peso da solo inganna, perché in ricomposizione può restare stabile mentre cambia la composizione corporea.</p>
 <p class="muted">Indicazioni generali basate sulla letteratura sportiva; non sostituiscono il parere di un medico o di un nutrizionista.</p>
 `;
+
+// nomi usati nelle versioni precedenti: vengono aggiornati solo se non li hai cambiati tu
+const OLD_NAMES = {"pushdown": ["Pushdown", "Pushdown ai cavi"], "panca_inclinata_man": ["Panca inclinata con manubri", "Panca inclinata manubri"], "overhead_cavo": ["Estensioni sopra la testa al cavo", "Overhead extension ai cavi"], "stacco": ["Stacco da terra"], "pulldown_dritte": ["Pullover ai cavi", "Pullover ai cavi a braccia tese"], "curl_martello": ["Curl a martello", "Hammer curl"], "chest_press": ["Chest press"], "calf_leg_press": ["Calf alla leg press"], "hack_squat": ["Hack squat"], "military_bil": ["Lento avanti con bilanciere (military press)", "Military press"], "curl_inclinato": ["Curl su panca inclinata", "Incline curl"], "pallof": ["Pallof press", "Pallof press al cavo"], "leg_press": ["Leg press", "Leg press 45°"], "curl_man": ["Curl con manubri", "Curl manubri"], "dip": ["Dip", "Dip alle parallele"], "leg_curl_seduto": ["Leg curl da seduto", "Leg curl seduto"], "piegamenti": ["Piegamenti (push-up)", "Push-up"], "pulley": ["Pulley", "Pulley basso (rematore ai cavi)"], "goblet": ["Goblet squat"], "stacco_rumeno": ["Stacco rumeno"], "crunch_cavo": ["Crunch ai cavi", "Crunch al cavo in ginocchio"], "hiit": ["Intensa / HIIT"], "panca_piana": ["Panca piana", "Panca piana con bilanciere"], "panca_man": ["Panca piana con manubri", "Panca piana manubri"], "curl_cavo": ["Curl ai cavi", "Curl al cavo"], "squat": ["Squat", "Squat con bilanciere"], "shoulder_press": ["Shoulder press", "Shoulder press machine"], "lat_prona": ["Lat machine", "Lat machine presa prona"], "farmer": ["Farmer walk"], "panca_inclinata_bil": ["Panca inclinata bilanciere", "Panca inclinata con bilanciere"], "alzate_cavo": ["Alzate laterali ai cavi", "Alzate laterali al cavo"], "pec_deck": ["Pectoral machine", "Pectoral machine (pec deck)"], "plank": ["Plank"], "alzate_laterali": ["Alzate laterali", "Alzate laterali con manubri"], "affondi": ["Affondi", "Affondi camminati"], "rematore_man": ["Rematore con manubrio a un braccio", "Rematore manubrio"], "trazioni": ["Trazioni", "Trazioni alla sbarra"], "bulgari": ["Affondi bulgari (per gamba)", "Bulgarian split squat"], "abductor": ["Abductor machine"], "calf_seduto": ["Calf raise da seduto", "Calf seduto"], "hip_thrust": ["Hip thrust", "Hip thrust con bilanciere"], "french_press": ["French press", "French press con bilanciere EZ"], "lat_supina": ["Lat machine presa inversa", "Lat machine presa supina stretta"], "curl_bil": ["Curl bilanciere", "Curl con bilanciere"], "croci_cavi": ["Croci ai cavi"], "leg_curl_sdraiato": ["Leg curl da sdraiato", "Leg curl sdraiato"], "leg_ext": ["Leg extension"], "military_man": ["Lento avanti con manubri da seduto", "Shoulder press manubri"], "rematore_panca": ["Chest supported row", "Rematore con manubri su panca inclinata"], "leg_raise": ["Hanging leg raise", "Sollevamento ginocchia alla sbarra"], "face_pull": ["Face pull", "Face pull al cavo"], "wrist_curl": ["Wrist curl"], "reverse_pec": ["Reverse pec deck", "Reverse pec deck (deltoidi posteriori)"], "panca_stretta": ["Panca presa stretta"], "calf_piedi": ["Calf in piedi", "Calf raise in piedi"], "rematore_bil": ["Rematore bilanciere", "Rematore con bilanciere"], "ab_wheel": ["Ab wheel", "Ab wheel (ruota addominale)"]};
+const APP_VERSION = '1.3';
 
 'use strict';
 // ===== Utilità =====
@@ -355,7 +363,7 @@ function freshState(){
   const prog = buildProgram(DEFAULT_PROGRAM);
   const dd = prog.days.map(d => d.id);
   return {
-    v: 1, savedAt: 0, created: Date.now(),
+    v: 1, namesV: 3, savedAt: 0, created: Date.now(),
     settings: { unit: 'kg', theme: 'auto', weekTarget: 4, weekMin: 3, cardioGoal: 150, sound: true, vibe: true, wake: true, bar: 20, plates: [25, 20, 15, 10, 5, 2.5, 1.25], mode: 'rot', lastBackup: 0 },
     exercises: DEFAULT_EXERCISES.map(e => ({ ...e, s: [...e.s], note: '' })),
     programs: [prog], activeProgram: prog.id, rot: { [prog.id]: 0 },
@@ -370,6 +378,13 @@ function migrate(st){
   if (!st.rot) st.rot = {}; if (!st.sched) st.sched = {};
   if (!st.programs.length) { st.programs = f.programs; st.activeProgram = f.programs[0].id; }
   if (!st.programs.find(p => p.id === st.activeProgram)) st.activeProgram = st.programs[0].id;
+  // nomi aggiornati degli esercizi predefiniti (nomi usati in palestra)
+  if ((st.namesV || 1) < 3) {
+    for (const e of DEFAULT_EXERCISES) { const x = st.exercises.find(y => y.id === e.id); if (!x) continue;
+      if ((OLD_NAMES[e.id] || []).includes(x.n)) x.n = e.n;
+      if (x.bar == null && e.bar != null) x.bar = e.bar; }
+    st.namesV = 3;
+  }
   // assicura che gli esercizi predefiniti esistano (es. dopo aggiornamenti)
   for (const e of DEFAULT_EXERCISES) if (!st.exercises.find(x => x.id === e.id)) st.exercises.push({ ...e, s: [...e.s], note: '' });
   return st;
@@ -381,7 +396,7 @@ async function loadState(){
   try { const raw = localStorage.getItem(LS_KEY); if (raw) b = JSON.parse(raw); } catch (e) { b = null; }
   let st = a && b ? ((b.savedAt || 0) > (a.savedAt || 0) ? b : a) : (a || b);
   S = st ? migrate(st) : freshState();
-  if (!st) await saveNow();
+  await saveNow();
   try { if (navigator.storage && navigator.storage.persist) { const p = await navigator.storage.persisted(); if (!p) await navigator.storage.persist(); } } catch (e) {}
 }
 async function saveNow(){
@@ -438,6 +453,8 @@ function bests(exId, excludeSid){
   }
   return b;
 }
+const roundTo = (w, inc) => { const q = inc > 0 ? inc : 0.5; return Math.max(0, Math.round(Math.round(w / q) * q * 100) / 100); };
+const barOf = ex => ex && ex.eq === 'Bilanciere' ? (ex.bar != null ? ex.bar : 20) : null;
 const roundInc = (w, inc) => { const st = inc >= 1 ? 0.5 : 0.25; return Math.max(0, Math.round(w / st) * st); };
 // suggerimento di doppia progressione
 function suggestion(exId, r1, r2, nSets, excludeSid){
@@ -454,8 +471,15 @@ function suggestion(exId, r1, r2, nSets, excludeSid){
     if (allTop) return { w: top + (ex.inc || 2.5), cls: 'up', txt: `Hai chiuso tutte le serie a ${r2}: aggiungi ${fmtW(ex.inc || 2.5)} di zavorra (o rallenta la discesa).` };
     return { w: top || null, cls: '', txt: `Punta a +1 ripetizione rispetto all'ultima volta (${sets.map(s => s.r).join(', ')}).` };
   }
-  if (allTop) { const nw = roundInc(top + (ex.inc || 2.5), ex.inc || 2.5); return { w: nw, cls: 'up', txt: `Hai chiuso tutto a ${r2} ripetizioni: sali a ${fmtW(nw)} e riparti da ${r1}.` }; }
+  const inc = ex.inc || 2.5;
+  const rirs = sets.map(s => s.rir).filter(v => v != null);
+  const avgRir = rirs.length >= Math.ceil(sets.length / 2) ? rirs.reduce((a, b) => a + b, 0) / rirs.length : null;
+  if (allTop) {
+    if (avgRir != null && avgRir >= 3) { const nw = Math.max(top + 2 * inc, roundTo(top * 1.075, inc)); return { w: nw, cls: 'up', txt: `Tutte le serie a ${r2} con ${fmtN(avgRir, 1)} ripetizioni in canna in media: era leggero. Sali a ${fmtW(nw)} e riparti da ${r1}.` }; }
+    const nw = roundTo(top + inc, inc); return { w: nw, cls: 'up', txt: `Hai chiuso tutto a ${r2} ripetizioni: sali a ${fmtW(nw)} e riparti da ${r1}.` };
+  }
   const below = topSets.some(s => (s.r || 0) < r1);
+  if (!below && avgRir != null && avgRir >= 3) { const nw = roundTo(top + inc, inc); return { w: nw, cls: 'up', txt: `RIR medio ${fmtN(avgRir, 1)}: troppo facile. Sali a ${fmtW(nw)}.` }; }
   const prev = h[h.length - 2];
   if (below && prev) {
     const pTop = Math.max(...prev.sets.map(s => s.w || 0));
@@ -485,10 +509,10 @@ function openSheet(html, bind){
   return m.firstElementChild;
 }
 function closeSheet(){ if (sheetEl) { sheetEl.remove(); sheetEl = null; } }
-function ask(title, msg, okLabel = 'Conferma', danger = true){
+function ask(title, msg, okLabel = 'Conferma', danger = true, noLabel = 'Annulla'){
   return new Promise(res => {
     let done = false; const fin = v => { if (!done) { done = true; closeSheet(); res(v); } };
-    openSheet(`<h2>${esc(title)}</h2><p class="muted">${esc(msg)}</p><div class="grid2" style="margin-top:14px"><button data-no>Annulla</button><button class="${danger ? 'pri' : 'blue'}" data-ok>${esc(okLabel)}</button></div>`, el => {
+    openSheet(`<h2>${esc(title)}</h2><p class="muted">${esc(msg)}</p><div class="grid2" style="margin-top:14px"><button data-no>${esc(noLabel)}</button><button class="${danger ? 'pri' : 'blue'}" data-ok>${esc(okLabel)}</button></div>`, el => {
       el.querySelector('[data-ok]').onclick = () => fin(true); el.querySelector('[data-no]').onclick = () => fin(false);
       sheetEl.addEventListener('click', e => { if (e.target === sheetEl || e.target.closest('[data-close]')) { done = true; res(false); } });
     });
@@ -658,7 +682,8 @@ function exCard(e, ei, a){
   const lastDone = last ? last.all.filter(s => s.done !== false) : [];
   const cnt = { n: 0, w: 0, d: 0, f: 0 };
   const wLabel = ex.k === 'w' ? U() : '+' + U();
-  let rows = `<div class="h">Serie</div><div class="h">${ex.k === 'w' ? 'Carico' : ex.k === 'bw' ? 'Zavorra' : 'Carico'}</div><div class="h">${ex.k === 't' ? 'Secondi' : 'Rip.'}</div><div class="h">RIR</div><div class="h">Fatto</div>`;
+  const bar = barOf(ex);
+  let rows = `<div class="h">Serie</div><div class="h">${bar ? 'Totale' : ex.k === 'w' ? 'Carico' : ex.k === 'bw' ? 'Zavorra' : 'Carico'}</div><div class="h">${ex.k === 't' ? 'Secondi' : 'Rip.'}</div><div class="h">RIR</div><div class="h">Fatto</div>`;
   e.sets.forEach((s, si) => {
     cnt[s.t]++;
     const lbl = s.t === 'w' ? 'R' : s.t === 'd' ? 'D' : s.t === 'f' ? 'C' : String(cnt.n);
@@ -676,9 +701,10 @@ function exCard(e, ei, a){
     <div class="row between" style="align-items:flex-start"><div class="grow"><h4>${tag}${esc(ex.n)}</h4><div class="hint">${esc(target)} · rec. ${fmtRest(e.rest)} · ${esc(ex.m)}</div></div><button class="icon sm ghost" data-act="exMenu" data-ei="${ei}" aria-label="Opzioni esercizio">⋯</button></div>
     ${note ? `<div class="hint"><b>Nota:</b> ${note}</div>` : ''}
     ${last ? `<div class="hint">Ultima volta (${esc(fmtShort(last.ts))}): ${last.sets.map(s => esc(setStr(s, ex.k))).join(' · ')}</div>` : ''}
+    ${bar ? `<div class="hint">Peso <b>totale</b>: bilanciere da ${esc(fmtW(bar))} + dischi.</div>` : ''}
     <div class="sugg ${sg.cls}">${esc(sg.txt)}</div>
     <div class="sets">${rows}</div>
-    <div class="row" style="margin-top:8px"><button class="sm ghost" data-act="addSet" data-ei="${ei}">+ Serie</button><button class="sm ghost" data-act="remSet" data-ei="${ei}">− Serie</button>${ex.eq === 'Bilanciere' ? `<button class="sm ghost" data-act="plates" data-ei="${ei}">Dischi</button>` : ''}</div>
+    <div class="row" style="margin-top:8px"><button class="sm ghost" data-act="addSet" data-ei="${ei}">+ Serie</button><button class="sm ghost" data-act="remSet" data-ei="${ei}">− Serie</button>${ex.c && ex.k === 'w' && !e.sets.some(x => x.t === 'w') && !e.sets.some(x => x.done) ? `<button class="sm ghost" data-act="warmup" data-ei="${ei}">Riscaldamento</button>` : ''}${bar ? `<button class="sm ghost" data-act="plates" data-ei="${ei}">Dischi</button>` : ''}</div>
   </div>`;
 }
 
@@ -718,7 +744,7 @@ function checkSet(ei, si){
   let nextG = null;
   if (e.g) { const grp = a.ex.map((x, i) => ({ x, i })).filter(o => o.x.g === e.g); const pos = grp.findIndex(o => o.i === ei); if (pos < grp.length - 1) nextG = grp[pos + 1]; }
   if (nextG) { a.rest = null; if (!s.pr) toast(`Superserie: passa a ${exById(nextG.x.ex).n}`); }
-  else startRest(e.rest || 90);
+  else startRest(s.t === 'w' ? Math.min(60, e.rest || 60) : (e.rest || 90));
   saveNow(); render();
 }
 function startRest(sec){ S.active.rest = { end: Date.now() + sec * 1000, dur: sec, alerted: false }; save(); renderRest(); }
@@ -779,8 +805,9 @@ function exMenu(ei){
   const a = S.active, e = a.ex[ei], ex = exById(e.ex);
   openSheet(`<h2>${esc(ex.n)}</h2>
     <div style="display:grid;gap:8px">
-      <button data-m="warm">+ Serie di riscaldamento</button>
+      <button data-m="warm">+ Riscaldamento progressivo</button>
       <button data-m="swap">Sostituisci esercizio</button>
+      <button data-m="edit">Modifica esercizio (nome, attrezzo, bilanciere…)</button>
       <button data-m="plates">Calcolo dischi</button>
       <button data-m="hist">Vedi progressi di questo esercizio</button>
       <div class="grid2"><button data-m="up"${ei === 0 ? ' disabled' : ''}>↑ Sposta su</button><button data-m="down"${ei === a.ex.length - 1 ? ' disabled' : ''}>↓ Sposta giù</button></div>
@@ -790,9 +817,10 @@ function exMenu(ei){
     </div>`, el => {
     el.onclick = async ev => {
       const b = ev.target.closest('[data-m]'); if (!b) return; const m = b.dataset.m;
-      if (m === 'warm') { e.sets.unshift({ t: 'w', w: e.sets[0] && e.sets[0].w != null ? roundInc(e.sets[0].w * 0.5, 2.5) : null, r: null, rir: null, done: false }); closeSheet(); }
-      else if (m === 'swap') { pickExercise('Sostituisci con…', id => { const ne = mkEntry(id, { sets: e.sets.filter(s => s.t !== 'w').length || 3, r1: e.r1, r2: e.r2, rest: e.rest, g: e.g }, a.id); a.ex[ei] = ne; saveNow(); render(); }); return; }
-      else if (m === 'plates') { closeSheet(); plateSheet((e.sets.find(s => !s.done) || e.sets[0] || {}).w); return; }
+      if (m === 'warm') { closeSheet(); addWarmup(ei); return; }
+      else if (m === 'edit') { editExercise(e.ex, () => render()); return; }
+      else if (m === 'swap') { pickExercise('Sostituisci con…', id => swapExercise(ei, id)); return; }
+      else if (m === 'plates') { closeSheet(); plateSheet((e.sets.find(s => !s.done) || e.sets[0] || {}).w, barOf(ex)); return; }
       else if (m === 'hist') { closeSheet(); PROG.seg = 'ex'; PROG.ex = e.ex; VIEW = 'progressi'; render(); return; }
       else if (m === 'up' || m === 'down') { const j = m === 'up' ? ei - 1 : ei + 1; [a.ex[ei], a.ex[j]] = [a.ex[j], a.ex[ei]]; closeSheet(); }
       else if (m === 'note') { ex.note = el.querySelector('#exnote').value.trim(); closeSheet(); }
@@ -802,10 +830,11 @@ function exMenu(ei){
     };
   });
 }
-function plateSheet(kg){
+function plateSheet(kg, barKg){
+  const barSel = barKg || S.settings.bar; const bars = [...new Set([20, 15, 10, 7, barSel])].sort((x, y) => y - x);
   const pl = S.settings.plates.slice().sort((x, y) => y - x);
   const colors = { 25: '#e5483d', 20: '#2f6fdb', 15: '#e7b416', 10: '#2c9a52', 5: '#f2f2f2', 2.5: '#888', 1.25: '#aaa', 0.5: '#bbb' };
-  openSheet(`<h2>Calcolo dischi</h2><div class="grid2"><div><label for="pt">Peso totale (${U()})</label><input id="pt" inputmode="decimal" value="${kg != null ? esc(toD(kg)) : ''}"></div><div><label for="pb">Bilanciere</label><select id="pb">${[20, 15, 10, 7].map(b => `<option value="${b}"${b === S.settings.bar ? ' selected' : ''}>${b} kg</option>`).join('')}</select></div></div><div id="pres" style="margin-top:14px"></div><p class="small muted">Dischi disponibili: ${pl.map(p => fmtN(p)).join(', ')} kg (modificabili in Altro › Impostazioni).</p>`, el => {
+  openSheet(`<h2>Calcolo dischi</h2><div class="grid2"><div><label for="pt">Peso totale (${U()})</label><input id="pt" inputmode="decimal" value="${kg != null ? esc(toD(kg)) : ''}"></div><div><label for="pb">Bilanciere</label><select id="pb">${bars.map(b => `<option value="${b}"${b === barSel ? ' selected' : ''}>${fmtN(b)} kg</option>`).join('')}</select></div></div><div id="pres" style="margin-top:14px"></div><p class="small muted">Dischi disponibili: ${pl.map(p => fmtN(p)).join(', ')} kg (modificabili in Altro › Impostazioni).</p>`, el => {
     const upd = () => {
       const t = fromD(el.querySelector('#pt').value), bar = Number(el.querySelector('#pb').value), out = el.querySelector('#pres');
       if (t == null) { out.innerHTML = '<p class="muted">Inserisci il peso.</p>'; return; }
@@ -846,18 +875,48 @@ function editExercise(id, after){
     <div class="grid2"><div><label for="ek">Tipo</label><select id="ek"><option value="w"${ex.k === 'w' ? ' selected' : ''}>Carico × ripetizioni</option><option value="bw"${ex.k === 'bw' ? ' selected' : ''}>Corpo libero (+zavorra)</option><option value="t"${ex.k === 't' ? ' selected' : ''}>A tempo (secondi)</option></select></div>
     <div><label for="ei">Incremento (kg)</label><input id="ei" inputmode="decimal" value="${esc(ex.inc)}"></div></div>
     <label><input type="checkbox" id="ec"${ex.c ? ' checked' : ''} style="width:auto;min-height:0"> Multiarticolare</label>
+    <div id="ebarw"${ex.eq === 'Bilanciere' ? '' : ' hidden'}><label for="ebar">Peso del bilanciere (kg)</label><select id="ebar">${[20, 15, 10, 7, 5].map(b => `<option value="${b}"${b === (ex.bar != null ? ex.bar : 20) ? ' selected' : ''}>${b} kg${b === 20 ? ' (olimpico)' : b === 10 ? ' (EZ tipico)' : ''}</option>`).join('')}</select></div>
     <label for="eno">Nota fissa</label><textarea id="eno">${esc(ex.note || '')}</textarea>
     <div class="grid2" style="margin-top:12px">${id && !used ? '<button class="danger" id="edel">Elimina</button>' : '<span></span>'}<button class="pri" id="esave">Salva</button></div>`, el => {
+    el.querySelector('#eq').onchange = ev => { el.querySelector('#ebarw').hidden = ev.target.value !== 'Bilanciere'; };
     el.querySelector('#esave').onclick = () => {
       const n = el.querySelector('#en').value.trim(); if (!n) { toast('Inserisci un nome'); return; }
       const o = id ? ex : { id: 'u_' + uid() };
       Object.assign(o, { n, m: el.querySelector('#em').value, eq: el.querySelector('#eq').value, s: $$('#es input:checked', el).map(i => i.value), k: el.querySelector('#ek').value, inc: parseNum(el.querySelector('#ei').value) ?? 2.5, c: el.querySelector('#ec').checked ? 1 : 0, note: el.querySelector('#eno').value.trim() });
+      if (o.eq === 'Bilanciere') o.bar = Number(el.querySelector('#ebar').value); else delete o.bar;
       if (!id) S.exercises.push(o);
       saveNow(); closeSheet();
       if (after) after(o.id); else render();
     };
     const d = el.querySelector('#edel'); if (d) d.onclick = async () => { if (await ask('Eliminare l’esercizio?', ex.n, 'Elimina')) { S.exercises = S.exercises.filter(e => e.id !== id); saveNow(); render(); } };
   });
+}
+
+// riscaldamento progressivo prima dei multiarticolari
+function addWarmup(ei){
+  const a = S.active, e = a.ex[ei], ex = exById(e.ex);
+  const first = e.sets.find(x => x.t !== 'w');
+  const W = first && first.w;
+  if (!W) { toast('Inserisci prima il carico della prima serie'); return; }
+  const bar = barOf(ex), inc = bar ? 2.5 : (ex.inc || 2.5);
+  const steps = W >= 60 ? [[0.5, 6], [0.7, 4], [0.85, 2]] : W >= 30 ? [[0.5, 8], [0.75, 4]] : [[0.6, 8]];
+  const ws = [];
+  if (bar && W - bar >= 20) ws.push({ w: bar, r: 10 });
+  for (const [f, r] of steps) { const w = roundTo(W * f, inc); if (w < W && (!ws.length || w >= ws[ws.length - 1].w + (bar ? 5 : inc))) ws.push({ w: bar ? Math.max(bar, w) : w, r }); }
+  e.sets.unshift(...ws.map(x => ({ t: 'w', w: x.w, r: x.r, rir: null, done: false })));
+  saveNow(); render();
+  toast(`Aggiunte ${ws.length} serie di riscaldamento (non contano nelle statistiche)`);
+}
+// sostituzione in seduta, con la possibilità di renderla definitiva nella scheda
+async function swapExercise(ei, id){
+  const a = S.active, e = a.ex[ei], oldId = e.ex;
+  const ne = mkEntry(id, { sets: e.sets.filter(s => s.t !== 'w').length || 3, r1: e.r1, r2: e.r2, rest: e.rest, g: e.g }, a.id);
+  a.ex[ei] = ne; await saveNow(); render();
+  const p = S.programs.find(x => x.id === a.prog), d = p && p.days.find(x => x.id === a.day);
+  const it = d && d.items.find(x => x.ex === oldId);
+  if (!it || oldId === id) return;
+  const keep = await ask('Sostituire anche nella scheda?', `Da ora in poi in ${d.name} troverai ${exById(id).n} al posto di ${exById(oldId).n}. Se scegli “Solo oggi”, la scheda resta com’è.`, 'Sì, nella scheda', false, 'Solo oggi');
+  if (keep) { it.ex = id; await saveNow(); toast('Scheda aggiornata'); }
 }
 
 // ===== Viste =====
@@ -1249,9 +1308,33 @@ function altDati(){
     <div style="display:grid;gap:8px;margin-top:8px"><button class="pri" data-act="backup">Esporta backup (.json)</button>
     <label class="btn">Importa backup<input type="file" accept=".json,application/json" hidden data-act-change="importFile"></label>
     <button class="ghost" data-act="copyBackup">Copia backup negli appunti</button><button class="ghost" data-act="pasteBackup">Incolla un backup</button></div></div>
+    <div class="card"><div class="row between"><div><h3 style="margin:0">Versione ${esc(APP_VERSION)}</h3><div class="small muted">L’app controlla da sola gli aggiornamenti quando la apri.</div></div><button class="sm" data-act="checkUpd">Controlla</button></div></div>
     <div class="card"><h3 style="margin-top:0">Esporta per Excel</h3><p class="small muted">File CSV con separatore “;”, apribili con Excel o Fogli Google.</p><div class="row wrap"><button class="sm" data-act="csv" data-v="pesi">Serie</button><button class="sm" data-act="csv" data-v="cardio">Cardio</button><button class="sm" data-act="csv" data-v="corpo">Corpo</button></div></div>
     <div class="card"><h3 style="margin-top:0">Installare l’app</h3><p class="small">In Chrome su Android: menu <b>⋮</b> › <b>Installa app</b> (oppure <b>Aggiungi a schermata Home</b>). Si apre a schermo intero e funziona anche senza connessione.</p></div>
     <div class="card"><h3 style="margin-top:0">Zona pericolosa</h3><button class="danger" data-act="resetAll">Cancella tutti i dati</button></div>`;
+}
+
+// ===== Aggiornamenti =====
+let lastUpdCheck = 0;
+async function checkUpdate(manual){
+  if (window.claude || !(location.protocol === 'https:' || location.hostname === 'localhost')) { if (manual) toast('Il controllo funziona solo nell’app installata'); return; }
+  lastUpdCheck = Date.now();
+  try {
+    const r = await fetch('./index.html?v=' + Date.now(), { cache: 'no-store' });
+    const m = (await r.text()).match(/const APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION) showUpdateBanner(m[1]);
+    else if (manual) toast(`Hai già l’ultima versione (${APP_VERSION})`);
+  } catch (e) { if (manual) toast('Controllo non riuscito: sei offline?'); }
+}
+function showUpdateBanner(v){
+  if ($('#upd')) return;
+  const b = document.createElement('div'); b.id = 'upd'; b.className = 'toast'; b.style.cssText = 'display:flex;align-items:center;gap:10px;z-index:70';
+  b.innerHTML = `<span>Nuova versione ${esc(v)} disponibile</span><button class="sm pri" id="updgo">Aggiorna</button>`;
+  document.body.appendChild(b); $('#updgo').onclick = applyUpdate;
+}
+async function applyUpdate(){
+  try { await saveNow(); if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k); const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
+  location.reload();
 }
 
 // ===== Navigazione e azioni =====
@@ -1290,7 +1373,8 @@ const ACT = {
   exMenu: el => exMenu(+el.dataset.ei),
   addSet: el => { const e = S.active.ex[+el.dataset.ei]; const l = e.sets.filter(s => s.t !== 'w').pop() || e.sets[e.sets.length - 1]; e.sets.push({ t: 'n', w: l ? l.w : null, r: null, rir: null, done: false, auto: true }); saveNow(); render(); },
   remSet: el => { const e = S.active.ex[+el.dataset.ei]; let i = -1; for (let j = e.sets.length - 1; j >= 0; j--) if (!e.sets[j].done) { i = j; break; } if (i < 0) { toast('Tutte le serie sono già completate'); return; } e.sets.splice(i, 1); saveNow(); render(); },
-  plates: el => { const e = S.active.ex[+el.dataset.ei]; plateSheet((e.sets.find(s => !s.done) || e.sets[0] || {}).w); },
+  plates: el => { const e = S.active.ex[+el.dataset.ei]; plateSheet((e.sets.find(s => !s.done && s.t !== 'w') || e.sets.find(s => !s.done) || e.sets[0] || {}).w, barOf(exById(e.ex))); },
+  warmup: el => addWarmup(+el.dataset.ei),
   rest: el => { const a = S.active; if (!a || !a.rest) return; const d = +el.dataset.d; if (!d) a.rest = null; else { a.rest.end += d * 1000; a.rest.alerted = a.rest.end <= Date.now(); a.rest.dur = Math.max(a.rest.dur, (a.rest.end - Date.now()) / 1000); } save(); renderRest(); },
   // schede
   mode: el => { S.settings.mode = el.dataset.v; saveNow(); render(); },
@@ -1333,6 +1417,7 @@ const ACT = {
   copyBackup: async () => { try { await navigator.clipboard.writeText(JSON.stringify({ app: 'palestra', v: 1, exported: Date.now(), state: S })); S.settings.lastBackup = Date.now(); saveNow(); toast('Backup copiato: incollalo in una nota o in una mail a te stesso'); render(); } catch (e) { toast('Copia non consentita dal browser'); } },
   pasteBackup: () => openSheet(`<h2>Incolla un backup</h2><p class="small muted">Incolla qui il testo di un backup copiato in precedenza.</p><textarea id="pb" style="min-height:160px"></textarea><button class="pri full" id="pbgo" style="margin-top:10px">Ripristina</button>`, el => { el.querySelector('#pbgo').onclick = () => importText(el.querySelector('#pb').value); }),
   csv: el => exportCSV(el.dataset.v),
+  checkUpd: () => checkUpdate(true),
   resetAll: async () => { if (await ask('Cancellare tutti i dati?', 'Allenamenti, cardio, misure, foto e schede personalizzate verranno eliminati definitivamente da questo telefono. Esporta prima un backup se vuoi conservarli.', 'Cancella tutto')) { S = freshState(); await DB.clear('photos').catch(() => {}); await saveNow(); VIEW = 'oggi'; render(); toast('Dati cancellati'); } },
 };
 const CHANGE = {
@@ -1385,7 +1470,7 @@ document.addEventListener('click', ev => {
 document.addEventListener('change', ev => { const el = ev.target.closest('[data-act-change]'); if (el && CHANGE[el.dataset.actChange]) CHANGE[el.dataset.actChange](el); else if (ev.target.matches('.sets [data-f]') && S.active && !ev.target.closest('.modal')) sessInput(ev.target); });
 document.addEventListener('input', ev => { if (ev.target.matches('main .sets [data-f]') && S.active) sessInput(ev.target); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sheetEl) closeSheet(); if (ev.key === 'Enter' && ev.target.matches('main .sets input[data-f="r"]')) { ev.preventDefault(); checkSet(+ev.target.dataset.ei, +ev.target.dataset.si); } });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S && S.active) keepAwake(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (S && S.active) keepAwake(true); if (Date.now() - lastUpdCheck > 30 * 60000) checkUpdate(false); });
 
 setInterval(() => {
   if (!S || !S.active) return;
@@ -1399,6 +1484,7 @@ setInterval(() => {
   if (S.active) { VIEW = 'sess'; keepAwake(true); }
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.claude) navigator.serviceWorker.register('sw.js').catch(() => {});
+  setTimeout(() => checkUpdate(false), 1500);
 })();
 
 }
