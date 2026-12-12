@@ -141,6 +141,21 @@ table.t .r{text-align:right;white-space:nowrap}
 .volrow .zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 25%,transparent)}
 .volrow .bar>i{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){.toast{animation:pop .25s ease-out}@keyframes pop{from{transform:translate(-50%,-10px);opacity:0}}}
+.ex{scroll-margin-top:96px}
+.ex.compact{padding:10px 12px}.ex.compact h4{font-size:15px}
+.sets .cur{border-color:var(--blueink)}
+.step{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:-2px 0 4px}
+.step .grp{display:flex;align-items:center;gap:4px;background:var(--card2);border-radius:12px;padding:3px}
+.step .grp span{font-size:12px;color:var(--mute);min-width:40px;text-align:center}
+.step .grp button{min-height:40px;min-width:44px;padding:0;font-size:22px;background:var(--card);border-radius:10px}
+.step .pls{font-size:13px;color:var(--mute);text-align:center;order:3;flex-basis:100%}.step .pls:empty{display:none}
+button.warnb{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.painrow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.painrow button{min-height:44px;padding:0;font-family:var(--disp);font-size:18px}
+.painrow button.on{background:var(--red);color:#fff}
+.okt{color:var(--ok)}.warnt{color:var(--warn)}
+.exbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.exbtns button{padding:6px 4px;font-size:13px}
+nav.tabs[hidden]{display:none}
 
 </style>
 </head>
@@ -150,7 +165,8 @@ table.t .r{text-align:right;white-space:nowrap}
 <script>
 {
 // ===== Dati di base: gruppi muscolari, libreria esercizi, scheda predefinita =====
-const MUSCLES = ['Petto','Dorso','Spalle','Bicipiti','Tricipiti','Quadricipiti','Femorali','Glutei','Polpacci','Addome','Avambracci'];
+const MUSCLES = ['Petto','Dorso','Spalle','Bicipiti','Tricipiti','Quadricipiti','Femorali','Glutei','Polpacci','Addome','Avambracci','Trapezi','Adduttori'];
+const OPTIONAL_MUSCLES = ['Avambracci','Trapezi','Adduttori'];
 const EQUIP = ['Bilanciere','Manubri','Cavi','Macchina','Corpo libero','Altro'];
 // k: 'w' = carico × ripetizioni, 'bw' = corpo libero (+kg facoltativi), 't' = a tempo (secondi)
 // c: multiarticolare; inc: incremento consigliato in kg; s: muscoli secondari
@@ -222,6 +238,20 @@ const DEFAULT_EXERCISES = [
   // Avambracci
   {id:'farmer', n:'Farmer walk', m:'Avambracci', s:['Dorso'], eq:'Manubri', k:'t', c:0, inc:2},
   {id:'wrist_curl', n:'Wrist curl', m:'Avambracci', s:[], eq:'Manubri', k:'w', c:0, inc:1},
+  // aggiunti nella versione 1.4
+  {id:'chest_press_incl', n:'Chest press inclinata', m:'Petto', s:['Spalle','Tricipiti'], eq:'Macchina', k:'w', c:1, inc:5},
+  {id:'smith_panca', n:'Panca al multipower', m:'Petto', s:['Tricipiti','Spalle'], eq:'Macchina', k:'w', c:1, inc:2.5},
+  {id:'smith_squat', n:'Squat al multipower', m:'Quadricipiti', s:['Glutei'], eq:'Macchina', k:'w', c:1, inc:2.5},
+  {id:'smith_affondi', n:'Affondi al multipower', m:'Quadricipiti', s:['Glutei'], eq:'Macchina', k:'w', c:1, inc:2.5},
+  {id:'lat_neutra', n:'Lat machine presa neutra', m:'Dorso', s:['Bicipiti'], eq:'Cavi', k:'w', c:1, inc:5},
+  {id:'trazioni_assistite', n:'Trazioni assistite', m:'Dorso', s:['Bicipiti'], eq:'Macchina', k:'bw', c:1, inc:2.5, note:'Inserisci il contrappeso come numero negativo (es. −30): meno contrappeso = più forza'},
+  {id:'tbar', n:'T-bar row', m:'Dorso', s:['Bicipiti','Spalle'], eq:'Macchina', k:'w', c:1, inc:5},
+  {id:'rdl_man', n:'Stacco rumeno manubri', m:'Femorali', s:['Glutei','Dorso'], eq:'Manubri', k:'w', c:1, inc:2},
+  {id:'hyperext', n:'Hyperextension', m:'Glutei', s:['Femorali','Dorso'], eq:'Altro', k:'bw', c:0, inc:2.5},
+  {id:'adductor', n:'Adductor machine', m:'Adduttori', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'curl_scott', n:'Curl alla panca Scott', m:'Bicipiti', s:[], eq:'Bilanciere', k:'w', c:0, inc:2, bar:10},
+  {id:'triceps_machine', n:'Triceps machine', m:'Tricipiti', s:[], eq:'Macchina', k:'w', c:0, inc:5},
+  {id:'shrug', n:'Scrollate con manubri', m:'Trapezi', s:['Avambracci'], eq:'Manubri', k:'w', c:0, inc:2},
 ];
 
 // Scheda Upper/Lower 4 giorni, ricomposizione corporea (intermedio-principiante ~6 mesi)
@@ -302,7 +332,24 @@ const GUIDE_HTML = `
 
 // nomi usati nelle versioni precedenti: vengono aggiornati solo se non li hai cambiati tu
 const OLD_NAMES = {"pushdown": ["Pushdown", "Pushdown ai cavi"], "panca_inclinata_man": ["Panca inclinata con manubri", "Panca inclinata manubri"], "overhead_cavo": ["Estensioni sopra la testa al cavo", "Overhead extension ai cavi"], "stacco": ["Stacco da terra"], "pulldown_dritte": ["Pullover ai cavi", "Pullover ai cavi a braccia tese"], "curl_martello": ["Curl a martello", "Hammer curl"], "chest_press": ["Chest press"], "calf_leg_press": ["Calf alla leg press"], "hack_squat": ["Hack squat"], "military_bil": ["Lento avanti con bilanciere (military press)", "Military press"], "curl_inclinato": ["Curl su panca inclinata", "Incline curl"], "pallof": ["Pallof press", "Pallof press al cavo"], "leg_press": ["Leg press", "Leg press 45°"], "curl_man": ["Curl con manubri", "Curl manubri"], "dip": ["Dip", "Dip alle parallele"], "leg_curl_seduto": ["Leg curl da seduto", "Leg curl seduto"], "piegamenti": ["Piegamenti (push-up)", "Push-up"], "pulley": ["Pulley", "Pulley basso (rematore ai cavi)"], "goblet": ["Goblet squat"], "stacco_rumeno": ["Stacco rumeno"], "crunch_cavo": ["Crunch ai cavi", "Crunch al cavo in ginocchio"], "hiit": ["Intensa / HIIT"], "panca_piana": ["Panca piana", "Panca piana con bilanciere"], "panca_man": ["Panca piana con manubri", "Panca piana manubri"], "curl_cavo": ["Curl ai cavi", "Curl al cavo"], "squat": ["Squat", "Squat con bilanciere"], "shoulder_press": ["Shoulder press", "Shoulder press machine"], "lat_prona": ["Lat machine", "Lat machine presa prona"], "farmer": ["Farmer walk"], "panca_inclinata_bil": ["Panca inclinata bilanciere", "Panca inclinata con bilanciere"], "alzate_cavo": ["Alzate laterali ai cavi", "Alzate laterali al cavo"], "pec_deck": ["Pectoral machine", "Pectoral machine (pec deck)"], "plank": ["Plank"], "alzate_laterali": ["Alzate laterali", "Alzate laterali con manubri"], "affondi": ["Affondi", "Affondi camminati"], "rematore_man": ["Rematore con manubrio a un braccio", "Rematore manubrio"], "trazioni": ["Trazioni", "Trazioni alla sbarra"], "bulgari": ["Affondi bulgari (per gamba)", "Bulgarian split squat"], "abductor": ["Abductor machine"], "calf_seduto": ["Calf raise da seduto", "Calf seduto"], "hip_thrust": ["Hip thrust", "Hip thrust con bilanciere"], "french_press": ["French press", "French press con bilanciere EZ"], "lat_supina": ["Lat machine presa inversa", "Lat machine presa supina stretta"], "curl_bil": ["Curl bilanciere", "Curl con bilanciere"], "croci_cavi": ["Croci ai cavi"], "leg_curl_sdraiato": ["Leg curl da sdraiato", "Leg curl sdraiato"], "leg_ext": ["Leg extension"], "military_man": ["Lento avanti con manubri da seduto", "Shoulder press manubri"], "rematore_panca": ["Chest supported row", "Rematore con manubri su panca inclinata"], "leg_raise": ["Hanging leg raise", "Sollevamento ginocchia alla sbarra"], "face_pull": ["Face pull", "Face pull al cavo"], "wrist_curl": ["Wrist curl"], "reverse_pec": ["Reverse pec deck", "Reverse pec deck (deltoidi posteriori)"], "panca_stretta": ["Panca presa stretta"], "calf_piedi": ["Calf in piedi", "Calf raise in piedi"], "rematore_bil": ["Rematore bilanciere", "Rematore con bilanciere"], "ab_wheel": ["Ab wheel", "Ab wheel (ruota addominale)"]};
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
+// alternative consigliate quando l'attrezzo è occupato (stesso muscolo, stesso tipo di movimento)
+const ALTS = {
+  panca_piana:['panca_man','chest_press','smith_panca'], panca_man:['panca_piana','chest_press'], chest_press:['panca_man','smith_panca'], smith_panca:['panca_piana','chest_press'],
+  panca_inclinata_man:['panca_inclinata_bil','chest_press_incl'], panca_inclinata_bil:['panca_inclinata_man','chest_press_incl'], chest_press_incl:['panca_inclinata_man','panca_inclinata_bil'],
+  croci_cavi:['pec_deck','croci_man'], pec_deck:['croci_cavi','croci_man'], croci_man:['pec_deck','croci_cavi'], dip:['panca_stretta','chest_press'],
+  rematore_panca:['row_machine','rematore_man'], row_machine:['rematore_man','pulley','tbar'], rematore_man:['row_machine','pulley'], rematore_bil:['tbar','row_machine'], tbar:['rematore_bil','row_machine'], pulley:['row_machine','rematore_man'],
+  lat_prona:['lat_neutra','lat_supina','trazioni_assistite'], lat_supina:['lat_neutra','lat_prona'], lat_neutra:['lat_supina','lat_prona'], trazioni:['trazioni_assistite','lat_prona'], trazioni_assistite:['lat_prona','lat_neutra'],
+  military_man:['shoulder_press','military_bil'], shoulder_press:['military_man'], military_bil:['military_man','shoulder_press'],
+  alzate_laterali:['alzate_cavo'], alzate_cavo:['alzate_laterali'], face_pull:['reverse_pec'], reverse_pec:['face_pull'],
+  curl_man:['curl_bil','curl_cavo'], curl_inclinato:['curl_man','curl_cavo'], curl_bil:['curl_man','curl_bil_dritto','curl_cavo'], curl_bil_dritto:['curl_bil','curl_man'], curl_scott:['curl_bil','curl_cavo'], curl_cavo:['curl_man','curl_bil'], curl_martello:['curl_man'],
+  pushdown:['pushdown_corda','triceps_machine'], pushdown_corda:['pushdown','triceps_machine'], triceps_machine:['pushdown','pushdown_corda'], overhead_cavo:['french_press','pushdown_corda'], french_press:['overhead_cavo','pushdown_corda'],
+  squat:['hack_squat','smith_squat','leg_press'], hack_squat:['smith_squat','leg_press'], smith_squat:['hack_squat','leg_press'], leg_press:['hack_squat','goblet'], goblet:['leg_press','hack_squat'],
+  stacco_rumeno:['rdl_man','hyperext'], rdl_man:['stacco_rumeno','hyperext'], leg_curl_seduto:['leg_curl_sdraiato'], leg_curl_sdraiato:['leg_curl_seduto'],
+  hip_thrust:['hyperext','leg_press'], bulgari:['affondi','smith_affondi'], affondi:['bulgari','smith_affondi'], smith_affondi:['bulgari','affondi'], leg_ext:['bulgari','goblet'],
+  calf_piedi:['calf_leg_press','calf_seduto'], calf_seduto:['calf_piedi','calf_leg_press'], calf_leg_press:['calf_piedi'],
+  crunch_cavo:['ab_wheel','plank'], leg_raise:['crunch_cavo','plank'], ab_wheel:['crunch_cavo','plank'],
+};
 
 'use strict';
 // ===== Utilità =====
@@ -430,7 +477,7 @@ const working = exEntry => (exEntry.sets || []).filter(s => s.done !== false && 
 // storico di un esercizio: [{ts, sid, sets}] in ordine cronologico
 function exHistory(exId, excludeSid){
   const out = [];
-  for (const s of S.sessions) { if (s.id === excludeSid) continue; for (const e of s.ex) if (e.ex === exId) { const ws = working(e); if (ws.length) out.push({ ts: s.start, sid: s.id, sets: ws, all: e.sets }); } }
+  for (const s of S.sessions) { if (s.id === excludeSid) continue; for (const e of s.ex) if (e.ex === exId) { const ws = working(e); if (ws.length) out.push({ ts: s.start, sid: s.id, sets: ws, all: e.sets, pain: e.pain, pn: e.pn }); } }
   return out.sort((a, b) => a.ts - b.ts);
 }
 function sessMetrics(sets, k){
@@ -468,6 +515,7 @@ function suggestion(exId, r1, r2, nSets, excludeSid){
   const enough = sets.length >= Math.min(nSets, 2);
   const allTop = enough && sets.every(s => (s.r || 0) >= r2);
   if (ex.k === 'bw') {
+    if (allTop && top < 0) return { w: Math.min(0, top + (ex.inc || 2.5)), cls: 'up', txt: `Hai chiuso tutte le serie a ${r2}: riduci il contrappeso di ${fmtW(ex.inc || 2.5)}.` };
     if (allTop) return { w: top + (ex.inc || 2.5), cls: 'up', txt: `Hai chiuso tutte le serie a ${r2}: aggiungi ${fmtW(ex.inc || 2.5)} di zavorra (o rallenta la discesa).` };
     return { w: top || null, cls: '', txt: `Punta a +1 ripetizione rispetto all'ultima volta (${sets.map(s => s.r).join(', ')}).` };
   }
@@ -489,7 +537,16 @@ function suggestion(exId, r1, r2, nSets, excludeSid){
   if (below) return { w: top, cls: '', txt: `Stesso carico: cerca di arrivare almeno a ${r1} ripetizioni in ogni serie.` };
   return { w: top, cls: '', txt: `Stesso carico (${fmtW(top)}): prova +1 ripetizione rispetto all'ultima volta.` };
 }
-const setStr = (s, k) => k === 't' ? `${s.r || 0} s${s.w ? ' +' + fmtWn(s.w) : ''}` : k === 'bw' ? `${s.w ? '+' + fmtWn(s.w) + '×' : ''}${s.r || 0}` : `${fmtWn(s.w)}×${s.r || 0}`;
+const setStr = (s, k) => k === 't' ? `${s.r || 0} s${s.w ? ' +' + fmtWn(s.w) : ''}` : k === 'bw' ? `${s.w ? (s.w > 0 ? '+' : '') + fmtWn(s.w) + '×' : ''}${s.r || 0}` : `${fmtWn(s.w)}×${s.r || 0}`;
+// dischi per lato, per gli esercizi col bilanciere
+function plateStr(w, bar){
+  if (w == null || !bar) return '';
+  if (w < bar) return '';
+  if (Math.abs(w - bar) < 0.01) return 'solo bilanciere';
+  let rem = (w - bar) / 2; const use = [];
+  for (const p of S.settings.plates.slice().sort((x, y) => y - x)) while (rem >= p - 1e-9) { use.push(p); rem -= p; }
+  return 'per lato: ' + (use.length ? use.map(p => fmtN(p)).join(' + ') : '–') + (rem > 0.01 ? ` (mancano ${fmtN(rem)})` : '');
+}
 
 // ===== Interfaccia: toast, fogli modali, conferme =====
 let toastTimer = null;
@@ -650,7 +707,16 @@ function nextWorkout(){
 function mkEntry(exId, it, sid){
   const n = it.sets || 3;
   const sg = suggestion(exId, it.r1, it.r2, n, sid);
-  const sets = []; for (let i = 0; i < n; i++) sets.push({ t: 'n', w: sg.w, r: null, rir: null, done: false, auto: true });
+  const h = exHistory(exId, sid), last = h[h.length - 1];
+  const prevN = last ? last.all.filter(x => x.done !== false && x.t === 'n') : [];
+  const lastTop = last ? Math.max(...last.sets.map(x => x.w || 0)) : null;
+  const heavier = sg.w != null && lastTop != null && sg.w > lastTop + 1e-9;
+  const sets = [];
+  for (let i = 0; i < n; i++) {
+    let r = null;
+    if (last) r = heavier ? it.r1 : (prevN[i] ? prevN[i].r : (prevN.length ? prevN[prevN.length - 1].r : null));
+    sets.push({ t: 'n', w: sg.w, r, rir: null, done: false, auto: true, rAuto: r != null });
+  }
   return { ex: exId, g: it.g || '', r1: it.r1, r2: it.r2, rest: it.rest || 90, nSets: n, note: it.note || '', sets };
 }
 async function startSession(dayId){
@@ -666,45 +732,77 @@ function sessCounts(a){ let d = 0, t = 0; for (const e of a.ex) for (const s of 
 function viewSession(){
   const a = S.active;
   const [d, t] = sessCounts(a);
-  let h = `<div class="sess-head"><div class="row between"><div class="grow"><h2 style="margin:0">${esc(a.dayName)}</h2><div class="muted small"><span id="elapsed" class="num" style="font-size:16px">${fmtClock((Date.now() - a.start) / 1000)}</span> · ${d}/${t} serie</div></div><button class="sm ghost" data-act="sessMin">Riduci</button><button class="sm pri" data-act="sessEnd">Termina</button></div><div class="bar" style="margin-top:8px;height:6px"><i style="width:${t ? d / t * 100 : 0}%"></i></div></div>`;
+  const cmp = sessCompare(a);
+  let h = `<div class="sess-head"><div class="row between"><div class="grow"><h2 style="margin:0">${esc(a.dayName)}</h2><div class="muted small"><span id="elapsed" class="num" style="font-size:16px">${fmtClock((Date.now() - a.start) / 1000)}</span> · ${d}/${t} serie${cmp ? ` · <span class="${cmp.cls}">${esc(cmp.txt)}</span>` : ''}</div></div><button class="sm ghost" data-act="sessMin">Riduci</button><button class="sm pri" data-act="sessEnd">Termina</button></div><div class="bar" style="margin-top:8px;height:6px"><i style="width:${t ? d / t * 100 : 0}%"></i></div></div>`;
   h += a.ex.map((e, ei) => exCard(e, ei, a)).join('');
   h += `<button class="full ghost" data-act="sessAddEx">+ Aggiungi esercizio</button>`;
   return h;
 }
+const OPEN = new Set(); // esercizi completati riaperti a mano
+function exVolume(sets, k){ return (sets || []).filter(x => x.done !== false && x.t !== 'w').reduce((acc, x) => acc + (k === 'w' ? (x.w || 0) * (x.r || 0) : (x.r || 0)), 0); }
+function exCompare(e, last){
+  const ex = exById(e.ex); if (!last) return null;
+  const now = exVolume(e.sets, ex.k), before = exVolume(last.all, ex.k); if (!before) return null;
+  const pct = (now - before) / before * 100;
+  return Math.abs(pct) < 1 ? { txt: '= ultima volta', cls: 'pill' } : { txt: `${pct > 0 ? '+' : '−'}${fmtN(Math.abs(pct), 0)}% vs ultima`, cls: pct > 0 ? 'pill ok' : 'pill warn' };
+}
+// confronto con l'ultima volta che hai fatto lo stesso giorno
+function lastSameDay(a){ for (let i = S.sessions.length - 1; i >= 0; i--) if (S.sessions[i].day === a.day && S.sessions[i].id !== a.id) return S.sessions[i]; return null; }
+function sessCompare(a){
+  const prev = lastSameDay(a); if (!prev) return null;
+  let now = 0, before = 0;
+  for (const e of a.ex) { const ex = exById(e.ex); if (ex.k !== 'w' || !e.sets.length || e.sets.some(x => !x.done)) continue; now += exVolume(e.sets, 'w'); const pe = prev.ex.find(x => x.ex === e.ex); if (pe) before += exVolume(pe.sets, 'w'); }
+  if (!now || !before) return null;
+  const pct = (now - before) / before * 100;
+  return { txt: `volume ${pct >= 0 ? '+' : '−'}${fmtN(Math.abs(pct), 0)}% sugli stessi esercizi`, cls: pct >= 0 ? 'okt' : 'warnt' };
+}
 function exCard(e, ei, a){
   const ex = exById(e.ex);
   const h = exHistory(e.ex, a.id), last = h[h.length - 1];
-  const sg = suggestion(e.ex, e.r1, e.r2, e.nSets || e.sets.length, a.id);
   const allDone = e.sets.length && e.sets.every(s => s.done);
   let tag = '';
   if (e.g) { const grp = a.ex.filter(x => x.g === e.g); tag = `<span class="tag">${esc(e.g)}${grp.indexOf(e) + 1}</span>`; }
+  const painChip = e.pain ? ` <span class="pill red">dolore ${e.pain}/10</span>` : '';
+  if (allDone && !OPEN.has(ei)) {
+    const cmp = exCompare(e, last);
+    return `<div class="ex done compact" id="ex${ei}"><div class="row between"><div class="grow"><h4>${tag}${esc(ex.n)} <span style="color:var(--ok)">✓</span>${painChip}</h4><div class="small muted num">${e.sets.filter(x => x.t !== 'w').map(x => esc(setStr(x, ex.k))).join(' · ')}</div></div>${cmp ? `<span class="${cmp.cls}">${esc(cmp.txt)}</span>` : ''}<button class="sm ghost" data-act="exOpen" data-ei="${ei}">Apri</button></div></div>`;
+  }
+  const sg = suggestion(e.ex, e.r1, e.r2, e.nSets || e.sets.length, a.id);
   const target = ex.k === 't' ? `${e.sets.length} serie a tempo` : `${e.sets.filter(s => s.t !== 'w').length} × ${e.r1}–${e.r2}`;
   const lastDone = last ? last.all.filter(s => s.done !== false) : [];
   const cnt = { n: 0, w: 0, d: 0, f: 0 };
   const wLabel = ex.k === 'w' ? U() : '+' + U();
   const bar = barOf(ex);
+  const ai = e.sets.findIndex(x => !x.done);
   let rows = `<div class="h">Serie</div><div class="h">${bar ? 'Totale' : ex.k === 'w' ? 'Carico' : ex.k === 'bw' ? 'Zavorra' : 'Carico'}</div><div class="h">${ex.k === 't' ? 'Secondi' : 'Rip.'}</div><div class="h">RIR</div><div class="h">Fatto</div>`;
   e.sets.forEach((s, si) => {
     cnt[s.t]++;
     const lbl = s.t === 'w' ? 'R' : s.t === 'd' ? 'D' : s.t === 'f' ? 'C' : String(cnt.n);
     const prev = lastDone.filter(x => x.t === s.t)[cnt[s.t] - 1];
-    const dn = s.done ? ' class="dn"' : '';
+    const cls = (s.done ? 'dn' : '') + (si === ai ? ' cur' : '');
     rows += `<button class="lbl ${s.t}" data-act="setType" data-ei="${ei}" data-si="${si}" aria-label="Tipo serie: ${lbl === 'R' ? 'riscaldamento' : lbl === 'D' ? 'drop set' : lbl === 'C' ? 'a cedimento' : 'normale'}">${lbl}</button>`
-      + `<input${dn} data-f="w" data-ei="${ei}" data-si="${si}" inputmode="decimal" enterkeyhint="next" aria-label="Carico" value="${s.w != null ? esc(String(toD(s.w)).replace('.', ',')) : ''}" placeholder="${esc(wLabel)}">`
-      + `<input${dn} data-f="r" data-ei="${ei}" data-si="${si}" inputmode="numeric" enterkeyhint="done" aria-label="${ex.k === 't' ? 'Secondi' : 'Ripetizioni'}" value="${s.r != null ? esc(s.r) : ''}" placeholder="${prev ? esc(prev.r) : ex.k === 't' ? 's' : esc(e.r1 + '–' + e.r2)}">`
-      + `<select${dn} data-f="rir" data-ei="${ei}" data-si="${si}" aria-label="Ripetizioni in riserva">${['', 0, 1, 2, 3, 4].map(v => `<option value="${v}"${s.rir === v || (v === '' && s.rir == null) ? ' selected' : ''}>${v === '' ? '–' : v === 4 ? '4+' : v}</option>`).join('')}</select>`
+      + `<input class="${cls}" data-f="w" data-ei="${ei}" data-si="${si}" inputmode="decimal" enterkeyhint="next" aria-label="Carico" value="${s.w != null ? esc(String(toD(s.w)).replace('.', ',')) : ''}" placeholder="${esc(wLabel)}">`
+      + `<input class="${cls}" data-f="r" data-ei="${ei}" data-si="${si}" inputmode="numeric" enterkeyhint="done" aria-label="${ex.k === 't' ? 'Secondi' : 'Ripetizioni'}" value="${s.r != null ? esc(s.r) : ''}" placeholder="${prev ? esc(prev.r) : ex.k === 't' ? 's' : esc(e.r1 + '–' + e.r2)}">`
+      + `<select class="${cls}" data-f="rir" data-ei="${ei}" data-si="${si}" aria-label="Ripetizioni in riserva">${['', 0, 1, 2, 3, 4].map(v => `<option value="${v}"${s.rir === v || (v === '' && s.rir == null) ? ' selected' : ''}>${v === '' ? '–' : v === 4 ? '4+' : v}</option>`).join('')}</select>`
       + `<button class="ck${s.done ? ' on' : ''}" data-act="check" data-ei="${ei}" data-si="${si}" aria-label="Serie completata">${s.done ? '✓' : '○'}</button>`;
+    if (si === ai) {
+      const wStep = ex.k === 't' ? 0 : (ex.inc || 2.5), rStep = ex.k === 't' ? 5 : 1;
+      const pls = bar && ex.k === 'w' ? plateStr(s.w, bar) : '';
+      rows += `<div class="step">${wStep ? `<div class="grp"><button data-act="stepW" data-d="-1" data-ei="${ei}" data-si="${si}" aria-label="Meno carico">−</button><span>${esc(fmtN(toD(wStep), 2))} ${U()}</span><button data-act="stepW" data-d="1" data-ei="${ei}" data-si="${si}" aria-label="Più carico">+</button></div>` : '<span></span>'}<span class="pls">${esc(pls)}</span><div class="grp"><button data-act="stepR" data-d="-1" data-ei="${ei}" data-si="${si}" aria-label="Meno ripetizioni">−</button><span>${ex.k === 't' ? '5 s' : '1 rip'}</span><button data-act="stepR" data-d="1" data-ei="${ei}" data-si="${si}" aria-label="Più ripetizioni">+</button></div></div>`;
+    }
     if (prev || s.pr) rows += `<div class="prev">${prev ? 'prima: ' + esc(setStr(prev, ex.k)) : ''}${s.pr ? ` <b style="color:var(--warn)">· record ${esc(s.pr)}</b>` : ''}</div>`;
   });
   const note = [ex.note, e.note].filter(Boolean).map(esc).join(' · ');
   return `<div class="ex${allDone ? ' done' : ''}" id="ex${ei}">
-    <div class="row between" style="align-items:flex-start"><div class="grow"><h4>${tag}${esc(ex.n)}</h4><div class="hint">${esc(target)} · rec. ${fmtRest(e.rest)} · ${esc(ex.m)}</div></div><button class="icon sm ghost" data-act="exMenu" data-ei="${ei}" aria-label="Opzioni esercizio">⋯</button></div>
+    <div class="row between" style="align-items:flex-start"><div class="grow"><h4>${tag}${esc(ex.n)}${painChip}</h4><div class="hint">${esc(target)} · rec. ${fmtRest(e.rest)} · ${esc(ex.m)}</div></div>${allDone ? `<button class="sm ghost" data-act="exClose" data-ei="${ei}">Chiudi</button>` : ''}<button class="icon sm ghost" data-act="exMenu" data-ei="${ei}" aria-label="Opzioni esercizio">⋯</button></div>
     ${note ? `<div class="hint"><b>Nota:</b> ${note}</div>` : ''}
-    ${last ? `<div class="hint">Ultima volta (${esc(fmtShort(last.ts))}): ${last.sets.map(s => esc(setStr(s, ex.k))).join(' · ')}</div>` : ''}
+    ${e.pn ? `<div class="hint"><b>Oggi:</b> ${esc(e.pn)}</div>` : ''}
+    ${last ? `<div class="hint">Ultima volta (${esc(fmtShort(last.ts))}): ${last.sets.map(s => esc(setStr(s, ex.k))).join(' · ')}${last.pain ? ` · <span style="color:var(--redink)">dolore ${last.pain}/10</span>` : ''}</div>` : ''}
     ${bar ? `<div class="hint">Peso <b>totale</b>: bilanciere da ${esc(fmtW(bar))} + dischi.</div>` : ''}
     <div class="sugg ${sg.cls}">${esc(sg.txt)}</div>
     <div class="sets">${rows}</div>
-    <div class="row" style="margin-top:8px"><button class="sm ghost" data-act="addSet" data-ei="${ei}">+ Serie</button><button class="sm ghost" data-act="remSet" data-ei="${ei}">− Serie</button>${ex.c && ex.k === 'w' && !e.sets.some(x => x.t === 'w') && !e.sets.some(x => x.done) ? `<button class="sm ghost" data-act="warmup" data-ei="${ei}">Riscaldamento</button>` : ''}${bar ? `<button class="sm ghost" data-act="plates" data-ei="${ei}">Dischi</button>` : ''}</div>
+    ${ex.c && ex.k === 'w' && !e.sets.some(x => x.t === 'w') && !e.sets.some(x => x.done) ? `<button class="sm ghost full" style="margin-top:8px" data-act="warmup" data-ei="${ei}">+ Riscaldamento progressivo</button>` : ''}
+    <div class="exbtns">${allDone ? '' : `<button class="sm warnb" data-act="busy" data-ei="${ei}">Occupato?</button>`}<button class="sm ghost" data-act="addSet" data-ei="${ei}">+ Serie</button><button class="sm ghost" data-act="remSet" data-ei="${ei}">− Serie</button><button class="sm ghost" data-act="pain" data-ei="${ei}">Dolore</button></div>
   </div>`;
 }
 
@@ -713,7 +811,7 @@ function sessInput(el){
   const e = a.ex[+el.dataset.ei], s = e && e.sets[+el.dataset.si]; if (!s) return;
   const f = el.dataset.f;
   if (f === 'w') { s.w = fromD(el.value); s.auto = false; }
-  else if (f === 'r') { const n = parseNum(el.value); s.r = n == null ? null : Math.max(0, Math.round(n)); }
+  else if (f === 'r') { const n = parseNum(el.value); s.r = n == null ? null : Math.max(0, Math.round(n)); s.rAuto = false; }
   else if (f === 'rir') { s.rir = el.value === '' ? null : Number(el.value); }
   save();
 }
@@ -725,7 +823,7 @@ function checkSet(ei, si){
   if (s.r == null || s.r <= 0) { toast(ex.k === 't' ? 'Inserisci i secondi' : 'Inserisci le ripetizioni'); const inp = $(`[data-f="r"][data-ei="${ei}"][data-si="${si}"]`); if (inp) inp.focus(); return; }
   if (ex.k === 'w' && s.w == null) { toast('Inserisci il carico'); const inp = $(`[data-f="w"][data-ei="${ei}"][data-si="${si}"]`); if (inp) inp.focus(); return; }
   unlockAudio();
-  s.done = true; s.ts = Date.now();
+  s.done = true; s.ts = Date.now(); vibrate(25);
   // il carico usato si propaga alle serie successive non ancora modificate
   for (let j = si + 1; j < e.sets.length; j++) { const n = e.sets[j]; if (!n.done && n.t === s.t && (n.auto || n.w == null)) { n.w = s.w; n.auto = true; } }
   if (s.t !== 'w') {
@@ -741,11 +839,18 @@ function checkSet(ei, si){
     }
   }
   // superserie: niente recupero finché non chiudi l'ultimo esercizio del gruppo
-  let nextG = null;
-  if (e.g) { const grp = a.ex.map((x, i) => ({ x, i })).filter(o => o.x.g === e.g); const pos = grp.findIndex(o => o.i === ei); if (pos < grp.length - 1) nextG = grp[pos + 1]; }
-  if (nextG) { a.rest = null; if (!s.pr) toast(`Superserie: passa a ${exById(nextG.x.ex).n}`); }
+  const undone = x => x.sets.some(y => !y.done);
+  let nextG = null, scrollTo = null;
+  if (e.g && s.t !== 'w') {
+    const grp = a.ex.map((x, i) => ({ x, i })).filter(o => o.x.g === e.g); const pos = grp.findIndex(o => o.i === ei);
+    nextG = grp.slice(pos + 1).find(o => undone(o.x)) || null;
+    if (!nextG) { const back = grp.find(o => o.i !== ei && undone(o.x)); if (back) scrollTo = back.i; else if (undone(e)) scrollTo = null; }
+  }
+  if (nextG) { a.rest = null; scrollTo = nextG.i; if (!s.pr) toast(`Superserie: passa a ${exById(nextG.x.ex).n}`); }
   else startRest(s.t === 'w' ? Math.min(60, e.rest || 60) : (e.rest || 90));
+  if (scrollTo == null && !undone(e)) { OPEN.delete(ei); const nx = a.ex.findIndex((x, i) => i > ei && undone(x)); scrollTo = nx >= 0 ? nx : a.ex.findIndex(x => undone(x)); if (scrollTo < 0) scrollTo = null; }
   saveNow(); render();
+  if (scrollTo != null) setTimeout(() => { const c = $('#ex' + scrollTo); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
 }
 function startRest(sec){ S.active.rest = { end: Date.now() + sec * 1000, dur: sec, alerted: false }; save(); renderRest(); }
 function renderRest(){
@@ -779,11 +884,11 @@ async function endSession(){
   const ok = await ask('Terminare l’allenamento?', t - d ? `Restano ${t - d} serie non spuntate: non verranno salvate. Le ${d} serie completate finiscono nello storico.` : 'Tutte le serie sono completate. Salvo l’allenamento nello storico.', 'Termina e salva', false);
   if (!ok) return;
   const sess = { id: a.id, prog: a.prog, day: a.day, dayName: a.dayName, start: a.start, end: Date.now(),
-    ex: a.ex.map(e => ({ ex: e.ex, g: e.g, r1: e.r1, r2: e.r2, note: e.note, sets: e.sets.filter(s => s.done).map(s => { const o = { t: s.t, w: s.w, r: s.r, rir: s.rir }; if (s.pr) o.pr = s.pr; return o; }) })).filter(e => e.sets.length) };
+    ex: a.ex.map(e => ({ ex: e.ex, g: e.g, r1: e.r1, r2: e.r2, note: e.note, pain: e.pain || undefined, pn: e.pn || undefined, sets: e.sets.filter(s => s.done).map(s => { const o = { t: s.t, w: s.w, r: s.r, rir: s.rir }; if (s.pr) o.pr = s.pr; return o; }) })).filter(e => e.sets.length) };
   S.sessions.push(sess); S.sessions.sort((x, y) => x.start - y.start);
   const p = S.programs.find(x => x.id === a.prog);
   if (p) { const i = p.days.findIndex(x => x.id === a.day); if (i >= 0) S.rot[p.id] = (i + 1) % p.days.length; }
-  S.active = null; await saveNow(); keepAwake(false); VIEW = 'oggi'; window.scrollTo(0, 0); render();
+  S.active = null; OPEN.clear(); await saveNow(); keepAwake(false); VIEW = 'oggi'; window.scrollTo(0, 0); render();
   showSummary(sess, true);
 }
 function sessStats(s){
@@ -796,6 +901,8 @@ function showSummary(s, fresh){
   const p = curProg(); const nx = nextWorkout();
   openSheet(`<h2>${fresh ? 'Allenamento salvato' : esc(s.dayName)}</h2><p class="muted">${esc(s.dayName)} · ${esc(fmtDateY(s.start))}</p>
     <div class="grid3"><div class="stat"><div class="v">${esc(fmtDur(st.dur))}</div><div class="l">Durata</div></div><div class="stat"><div class="v">${st.sets}</div><div class="l">Serie allenanti</div></div><div class="stat"><div class="v">${esc(fmtN(toD(st.vol) / 1000, 1))} t</div><div class="l">Volume</div></div></div>
+    ${(() => { const prev = (() => { for (let i = S.sessions.length - 1; i >= 0; i--) { const x = S.sessions[i]; if (x.day === s.day && x.start < s.start) return x; } return null; })(); if (!prev) return ''; const ps = sessStats(prev); let vn = 0, vb = 0; for (const e of s.ex) { const ex = exById(e.ex); if (ex.k !== 'w') continue; const pe = prev.ex.find(x => x.ex === e.ex); if (!pe) continue; vn += exVolume(e.sets, 'w'); vb += exVolume(pe.sets, 'w'); } if (!vb) return ''; const dv = (vn - vb) / vb * 100; return `<p style="margin-top:10px">Rispetto all’ultimo ${esc(s.dayName)} (${esc(fmtShort(prev.start))}): volume sugli stessi esercizi <b style="color:${dv >= 0 ? 'var(--ok)' : 'var(--warn)'}">${dv >= 0 ? '+' : '−'}${fmtN(Math.abs(dv), 0)}%</b>, durata ${esc(fmtDur(ps.dur))} → ${esc(fmtDur(st.dur))}.</p>`; })()}
+    ${s.ex.some(e => e.pain) ? `<p class="small" style="color:var(--redink)">Dolore segnalato: ${s.ex.filter(e => e.pain).map(e => `${esc(exById(e.ex).n)} ${e.pain}/10`).join(', ')}</p>` : ''}
     ${st.prs.length ? `<h3>Nuovi record</h3><ul class="list">${st.prs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${fresh && nx.day ? `<p class="muted" style="margin-top:12px">Prossimo allenamento: <b>${esc(nx.day.name)}</b>. Nei giorni off c’è la sezione Cardio.</p>` : ''}
     <button class="full pri" data-close style="margin-top:10px">Chiudi</button>`);
@@ -848,8 +955,8 @@ function plateSheet(kg, barKg){
 }
 
 // ===== Selettore e scheda esercizio =====
-function pickExercise(title, cb){
-  let q = '', m = '';
+function pickExercise(title, cb, initM = ''){
+  let q = '', m = initM;
   openSheet(`<h2>${esc(title)}</h2><input id="pq" placeholder="Cerca esercizio" autocomplete="off" aria-label="Cerca esercizio"><div class="seg" id="pm" style="margin-top:8px">${['', ...MUSCLES].map(x => `<button data-m="${esc(x)}">${esc(x || 'Tutti')}</button>`).join('')}</div><ul class="list" id="pl"></ul><button class="full ghost" id="pnew" style="margin-top:10px">+ Crea nuovo esercizio</button>`, el => {
     const draw = () => {
       const ql = q.toLowerCase().trim();
@@ -919,6 +1026,37 @@ async function swapExercise(ei, id){
   if (keep) { it.ex = id; await saveNow(); toast('Scheda aggiornata'); }
 }
 
+// attrezzo occupato: più tardi, alternative consigliate o ricerca
+function busyMenu(ei){
+  const a = S.active, e = a.ex[ei], ex = exById(e.ex);
+  const alts = (ALTS[e.ex] || []).filter(id => S.exercises.find(x => x.id === id));
+  openSheet(`<h2>${esc(ex.n)} occupato?</h2>
+    <div style="display:grid;gap:8px">
+      ${ei < a.ex.length - 1 ? '<button class="blue" data-b="later">Lo faccio più tardi (sposta in fondo)</button>' : '<p class="small muted">È già l’ultimo esercizio della lista.</p>'}
+      ${alts.length ? `<h3 style="margin:8px 0 0">Alternative consigliate</h3>${alts.map(id => { const x = exById(id), hh = exHistory(id, a.id), l = hh[hh.length - 1]; return `<button data-b="alt" data-id="${esc(id)}" style="justify-content:space-between"><span>${esc(x.n)}</span><span class="small muted">${l ? 'ultima: ' + esc(l.sets.map(z => setStr(z, x.k)).join(' · ')) : esc(x.eq)}</span></button>`; }).join('')}` : ''}
+      <button class="ghost" data-b="search">Cerca un altro esercizio di ${esc(ex.m.toLowerCase())}</button>
+    </div>`, el => {
+    el.onclick = ev => {
+      const b = ev.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'later') { const [m] = a.ex.splice(ei, 1); a.ex.push(m); OPEN.clear(); saveNow(); closeSheet(); render(); toast(`${ex.n} spostato in fondo`); setTimeout(() => { const c = $('#ex' + a.ex.findIndex(x => x.sets.some(y => !y.done))); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
+      else if (b.dataset.b === 'alt') { closeSheet(); swapExercise(ei, b.dataset.id); }
+      else pickExercise('Sostituisci con…', id => swapExercise(ei, id), ex.m);
+    };
+  });
+}
+// dolore (0–10) e nota della seduta per un esercizio
+function painSheet(ei){
+  const e = S.active.ex[ei], ex = exById(e.ex); let p = e.pain || 0;
+  openSheet(`<h2>${esc(ex.n)}</h2><label style="margin-top:0">Dolore durante l’esercizio (0 = nessuno)</label>
+    <div class="painrow">${Array.from({ length: 11 }, (_, i) => `<button data-p="${i}" class="${i === p ? 'on' : ''}">${i}</button>`).join('')}</div>
+    <p class="small muted">Oltre 3 su 10, o se aumenta durante la serie, meglio fermarsi o cambiare esercizio.</p>
+    <label for="pn">Nota di oggi</label><textarea id="pn" placeholder="es. spalla rigida, presa stretta, macchina diversa">${esc(e.pn || '')}</textarea>
+    <button class="pri full" id="psave" style="margin-top:10px">Salva</button>`, el => {
+    el.querySelector('.painrow').onclick = ev => { const b = ev.target.closest('[data-p]'); if (!b) return; p = +b.dataset.p; $$('.painrow button', el).forEach(x => x.classList.toggle('on', +x.dataset.p === p)); };
+    el.querySelector('#psave').onclick = () => { e.pain = p || null; e.pn = el.querySelector('#pn').value.trim() || null; saveNow(); closeSheet(); render(); if (p > 3) toast('Dolore oltre 3/10: valuta di cambiare esercizio o fermarti', 'pr', 4000); };
+  });
+}
+
 // ===== Viste =====
 let VIEW = 'oggi';
 let AFTER = [];
@@ -985,7 +1123,7 @@ function weeklySetsByMuscle(p){
 }
 function volRows(tally, sub){
   const max = 26;
-  return MUSCLES.map(m => { const v = tally[m] || 0; const zone = ['Avambracci', 'Addome', 'Polpacci'].includes(m) ? [6, 16] : [10, 20];
+  return MUSCLES.map(m => { const v = tally[m] || 0; const zone = OPTIONAL_MUSCLES.includes(m) ? [0, 12] : ['Addome', 'Polpacci'].includes(m) ? [6, 16] : [10, 20];
     const cls = v < zone[0] ? 'warn' : v > zone[1] ? 'warn' : 'ok';
     return `<div class="volrow"><span>${m}</span><div class="bar"><span class="zone" style="left:${zone[0] / max * 100}%;width:${(zone[1] - zone[0]) / max * 100}%"></span><i style="width:${Math.min(100, v / max * 100)}%;background:var(--${cls === 'ok' ? 'ok' : 'warn'})"></i></div><span class="num r" style="text-align:right">${fmtN(v, 1)}</span></div>`; }).join('') + (sub ? `<p class="small muted">${sub}</p>` : '');
 }
@@ -1138,7 +1276,7 @@ function progEx(){
   const b = bests(PROG.ex);
   h += `<div class="card"><h3 style="margin-top:0">Record personali</h3><table class="t"><tbody>
     ${ex.k === 'w' ? `<tr><td>Carico massimo</td><td class="r num">${esc(fmtW(b.w))} × ${b.wR}</td><td class="r small muted">${esc(fmtShort(b.wTs))}</td></tr><tr><td>1RM stimato</td><td class="r num">${esc(fmtW(b.e))}</td><td class="r small muted">${esc(fmtShort(b.eTs))}</td></tr>` : `<tr><td>${ex.k === 't' ? 'Tempo massimo' : 'Ripetizioni massime'}</td><td class="r num">${b.r}${ex.k === 't' ? ' s' : ''}</td><td class="r small muted">${esc(fmtShort(b.rTs))}</td></tr>`}
-    </tbody></table><h3>Ultime sedute</h3><table class="t"><tbody>${hist.slice(-8).reverse().map(x => `<tr><td class="small muted" style="white-space:nowrap">${esc(fmtShort(x.ts))}</td><td class="num">${x.sets.map(s => esc(setStr(s, ex.k))).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`;
+    </tbody></table><h3>Ultime sedute</h3><table class="t"><tbody>${hist.slice(-8).reverse().map(x => `<tr><td class="small muted" style="white-space:nowrap">${esc(fmtShort(x.ts))}</td><td class="num">${x.sets.map(s => esc(setStr(s, ex.k))).join(' · ')}${x.pain ? ` <span class="pill red">dolore ${x.pain}/10</span>` : ''}${x.pn ? `<div class="small muted">${esc(x.pn)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
   return h;
 }
 function musTally(from, to){
@@ -1189,7 +1327,7 @@ function sessDetail(id){
   const s = S.sessions.find(x => x.id === id); if (!s) return;
   const st = sessStats(s);
   openSheet(`<h2>${esc(s.dayName)}</h2><p class="muted">${esc(fmtDateY(s.start))} · ${esc(fmtDur(st.dur))} · ${st.sets} serie · ${fmtN(toD(st.vol) / 1000, 1)} t</p>
-    ${s.ex.map(e => { const ex = exById(e.ex); return `<div style="margin:10px 0"><b>${esc(ex.n)}</b><div class="small num">${e.sets.map(x => `${x.t === 'w' ? '<span class="muted">R </span>' : x.t === 'd' ? 'D ' : x.t === 'f' ? 'C ' : ''}${esc(setStr(x, ex.k))}${x.rir != null ? ` <span class="muted">@${x.rir}</span>` : ''}${x.pr ? ' <b style="color:var(--warn)">★</b>' : ''}`).join(' · ')}</div></div>`; }).join('')}
+    ${s.ex.map(e => { const ex = exById(e.ex); return `<div style="margin:10px 0"><b>${esc(ex.n)}</b>${e.pain ? ` <span class="pill red">dolore ${e.pain}/10</span>` : ''}${e.pn ? `<div class="small muted">${esc(e.pn)}</div>` : ''}<div class="small num">${e.sets.map(x => `${x.t === 'w' ? '<span class="muted">R </span>' : x.t === 'd' ? 'D ' : x.t === 'f' ? 'C ' : ''}${esc(setStr(x, ex.k))}${x.rir != null ? ` <span class="muted">@${x.rir}</span>` : ''}${x.pr ? ' <b style="color:var(--warn)">★</b>' : ''}`).join(' · ')}</div></div>`; }).join('')}
     <div class="grid2" style="margin-top:12px"><button class="danger" id="sdel">Elimina</button><button class="blue" id="sedit">Modifica</button></div>`, el => {
     el.querySelector('#sdel').onclick = async () => { if (await ask('Eliminare l’allenamento?', `${s.dayName} del ${fmtDateY(s.start)} verrà eliminato definitivamente dallo storico.`, 'Elimina')) { S.sessions = S.sessions.filter(x => x.id !== id); saveNow(); render(); } };
     el.querySelector('#sedit').onclick = () => sessEdit(id);
@@ -1375,6 +1513,12 @@ const ACT = {
   remSet: el => { const e = S.active.ex[+el.dataset.ei]; let i = -1; for (let j = e.sets.length - 1; j >= 0; j--) if (!e.sets[j].done) { i = j; break; } if (i < 0) { toast('Tutte le serie sono già completate'); return; } e.sets.splice(i, 1); saveNow(); render(); },
   plates: el => { const e = S.active.ex[+el.dataset.ei]; plateSheet((e.sets.find(s => !s.done && s.t !== 'w') || e.sets.find(s => !s.done) || e.sets[0] || {}).w, barOf(exById(e.ex))); },
   warmup: el => addWarmup(+el.dataset.ei),
+  busy: el => busyMenu(+el.dataset.ei),
+  pain: el => painSheet(+el.dataset.ei),
+  exOpen: el => { OPEN.add(+el.dataset.ei); render(); },
+  exClose: el => { OPEN.delete(+el.dataset.ei); render(); },
+  stepW: el => { const e = S.active.ex[+el.dataset.ei], s = e.sets[+el.dataset.si], ex = exById(e.ex); const inc = ex.inc || 2.5; let base = s.w; if (base == null) { const pv = e.sets.slice(0, +el.dataset.si).reverse().find(x => x.w != null); base = pv ? pv.w : (barOf(ex) || 0); } let nw = Math.round((base + (+el.dataset.d) * inc) * 100) / 100; if (ex.k === 'w') nw = Math.max(0, nw); s.w = nw; s.auto = false; vibrate(10); save(); render(); },
+  stepR: el => { const e = S.active.ex[+el.dataset.ei], s = e.sets[+el.dataset.si], ex = exById(e.ex); const st = ex.k === 't' ? 5 : 1; const base = s.r != null ? s.r : (ex.k === 't' ? 30 : e.r1); s.r = Math.max(0, base + (+el.dataset.d) * st); s.rAuto = false; vibrate(10); save(); render(); },
   rest: el => { const a = S.active; if (!a || !a.rest) return; const d = +el.dataset.d; if (!d) a.rest = null; else { a.rest.end += d * 1000; a.rest.alerted = a.rest.end <= Date.now(); a.rest.dur = Math.max(a.rest.dur, (a.rest.end - Date.now()) / 1000); } save(); renderRest(); },
   // schede
   mode: el => { S.settings.mode = el.dataset.v; saveNow(); render(); },
